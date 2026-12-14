@@ -872,3 +872,14 @@ input[type="range"]:focus-visible::-webkit-slider-thumb { background: var(--oran
 .footer__mark img { width: 100%; height: auto; }
 .footer__slogan { margin: 0; font-family: var(--f-display); font-weight: 700; font-style: normal; font-stretch: 88%; font-size: var(--s-lead); line-height: 1; color: var(--orange); }
 
+
+/* ---------- assinatura da marca nos títulos grandes ---------- */
+.display, .h2, .poster__title, .closing__title, .giant {
+  font-weight: 800; font-style: italic; font-stretch: 68%; text-transform: uppercase;
+  letter-spacing: -0.005em;
+}
+.h2 { font-size: clamp(2.75rem, 1.4rem + 4.2vw, 5.25rem); line-height: 0.92; }
+.poster__title { font-size: clamp(3.75rem, 1rem + 9.5vw, 10rem); line-height: 0.88; max-width: 11ch; }
+.closing__title { font-size: clamp(3.5rem, 1rem + 8vw, 8.5rem); line-height: 0.88; }
+.giant { font-size: 26cqw; line-height: 0.85; }
+.h3 { font-weight: 700; letter-spacing: 0; }
