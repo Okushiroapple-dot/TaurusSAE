@@ -9,6 +9,7 @@
  */
 import * as THREE from "../../vendor/three.bundle.min.js";
 import { carregarTR04 } from "./tr04_loader.js";
+import { flakeNormal, noiseTexture } from "./textures.js";
 
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const ease = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
@@ -58,6 +59,35 @@ const SLOT = { pos: [1.4, 0.27, 0.657], w: 0.34, h: 0.17 };
 export async function buildTR04({ base = "assets/tr04/" } = {}) {
   const cad = await carregarTR04(base);
   const { root, estado, materiais } = cad;
+
+  /* acabamento: o CAD vem com materiais lisos demais. Vinil semibrilho com casca de laranja na
+     carenagem e nas asas, borracha com grão e aço com um pouco menos de espelho */
+  {
+    const casca = flakeNormal(45);
+    const grao = noiseTexture({ size: 256, base: 128, amp: 70, blobs: 2500, seed: 4, repeat: 28 });
+    for (const [chave, m] of Object.entries(materiais)) {
+      const nome = chave.split(":")[1];
+      if (nome.startsWith("p_") && nome !== "p_fire") {
+        m.roughness = 0.52;
+        m.clearcoat = 0.45;
+        m.clearcoatRoughness = 0.22;
+        m.normalMap = casca;
+        m.normalScale.set(0.12, 0.12);
+        m.envMapIntensity = 0.7;
+      } else if (nome === "pneu") {
+        m.color.set("#1b1b1e");
+        m.roughness = 0.96;
+        m.bumpMap = grao;
+        m.bumpScale = 0.6;
+      } else if (nome === "preto" || nome === "plastico" || nome === "banco" || nome === "caixa") {
+        m.bumpMap = grao;
+        m.bumpScale = 0.35;
+      } else if (nome === "aco" || nome === "alu") {
+        m.roughness = Math.min(1, m.roughness + 0.1);
+      }
+      m.needsUpdate = true;
+    }
+  }
 
   const state = { explode: 0, xray: 0, air: 0, heave: 0, steer: 0, spin: 0, heat: 0, brake: 0, highlight: {}, driver: 1, rpm: 0, throttle: 0, demo: "" };
   // o que mostrar, esconder e deixar translúcido (definido pelo palco: ver SETORES em parts.js)

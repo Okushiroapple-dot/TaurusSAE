@@ -252,7 +252,7 @@ export function floorTextures() {
 
 /*
  * Estúdio fotográfico para reflexos: sala escura com softbox grande no teto,
- * faixas de luz verticais nas laterais e uma faixa laranja atrás.
+ * faixas de luz verticais nas laterais e uma faixa de luz atrás.
  * Renderizado uma vez num mapa de ambiente (PMREM).
  */
 export function studioEnvironment(renderer) {
@@ -274,7 +274,7 @@ export function studioEnvironment(renderer) {
   light(0.6, 4, [-3.5, 2, -6.5], [0, 0.4 + Math.PI, 0], "#ffffff", 2.5);
   // frente e fundo
   light(4, 2, [8, 2, 0], [0, -Math.PI / 2, 0], "#fff2e6", 1.6);
-  light(8, 0.4, [-8, 1.2, 0], [0, Math.PI / 2, 0], "#ff8000", 5);
+  light(8, 0.4, [-8, 1.2, 0], [0, Math.PI / 2, 0], "#e9ebf0", 3);
   // chão escuro levemente iluminado
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.MeshBasicMaterial({ color: new THREE.Color("#141416") }));
   floor.rotation.x = -Math.PI / 2;
