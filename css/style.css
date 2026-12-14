@@ -177,7 +177,7 @@ main { display: block; }
    CARTAZ (abertura das páginas)
    ========================================================= */
 .poster { position: relative; overflow: hidden; padding-top: var(--nav-h); }
-.poster__field { position: relative; background: var(--orange); color: var(--ink); min-height: calc(78svh - var(--nav-h)); }
+.poster__field { position: relative; background: var(--orange); color: var(--ink); min-height: clamp(400px, calc(64svh - var(--nav-h)), 600px); }
 .poster__inner { position: relative; z-index: 1; padding-top: clamp(32px, 9vh, 120px); padding-bottom: clamp(40px, 8vh, 96px); }
 .poster__title { font-size: var(--s-display); line-height: 1; letter-spacing: -0.025em; max-width: 14ch; position: relative; z-index: 3; }
 .poster__title span { display: block; white-space: nowrap; }
@@ -188,13 +188,13 @@ main { display: block; }
 /* o recorte (o carro) colado no cartaz, por cima da costura entre as duas cores */
 .poster__cut {
   position: absolute; z-index: 2; pointer-events: none;
-  right: -2vw; bottom: calc(-0.16 * min(46vw, 760px));
-  width: min(46vw, 760px); height: auto;
+  right: max(-2vw, calc((100vw - var(--container)) / 2 - 2vw)); bottom: calc(-0.16 * min(38vw, 720px));
+  width: min(38vw, 720px); height: auto;
   transform: rotate(-5deg); transform-origin: 60% 80%;
 }
-.poster--short .poster__field { min-height: 0; }
+.poster--short .poster__field { min-height: clamp(300px, 42svh, 420px); }
 .poster--short .poster__title { font-size: clamp(2.75rem, 1rem + 6vw, 6.5rem); max-width: none; }
-.poster--short .poster__cut { width: min(42vw, 640px); bottom: -10%; }
+.poster--short .poster__cut { width: min(32vw, 540px); bottom: -10%; }
 
 @media (max-width: 900px) {
   .poster__field { min-height: 0; }
@@ -924,3 +924,9 @@ input[type="range"]:focus-visible::-webkit-slider-thumb { background: var(--oran
 .sp-extra p { margin: 0; font-size: var(--s-lead); max-width: 52ch; }
 @media (max-width: 900px) { .tiers--quatro { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 560px) { .tiers--quatro { grid-template-columns: 1fr; } }
+
+/* mesma fonte de título no topo da oficina e nos números de destaque */
+.hero__title { font-family: var(--f-title); font-weight: 800; font-stretch: 100%; letter-spacing: -0.035em; font-size: clamp(2.5rem, 0.8rem + 5.2vw, 5.5rem); line-height: 1; text-transform: none; }
+.hero__title .line { white-space: normal; }
+.tl__year, .result strong { font-family: var(--f-title); font-weight: 800; font-stretch: 100%; letter-spacing: -0.03em; }
+@media (max-width: 900px) { .hero__title { font-size: clamp(2.25rem, 12vw, 3.5rem); } }
