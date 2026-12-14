@@ -16,7 +16,6 @@ HTML, CSS e JavaScript puros, sem etapa de build. O 3D usa [Three.js](https://th
 | Integrantes | `integrantes.html` | Liderança (capitã, vice e diretores) e os departamentos, cada um com diretor em destaque e os membros. Atalhos para cada departamento no topo. Quem não tem foto ganha um avatar ilustrado gerado a partir do nome |
 | Faça parte | `processo-seletivo.html` | Situação do processo seletivo, requisitos, formulário da lista de interesse, o que o aluno ganha participando, e as áreas da equipe |
 | Contato | `contato.html` | Redes, mapa e formulário de mensagem. `contato.html?assunto=Patrocínio` já abre com o assunto escolhido (é para onde vai o botão "Pedir proposta") |
-| Mascote | `mascote.html` | Por que um touro, a marca antiga de 2021, as versões colorida e preto e branco para baixar (PNG transparente), guia de uso e onde o mascote aparece. Fica no rodapé e na página inicial, fora do menu principal |
 
 O menu e o rodapé se repetem no topo e no fim de cada arquivo `.html`. Para mudar um link do menu, mude em todos os arquivos. O 3D só é baixado nas páginas que mostram o carro (início, oficina e patrocínio).
 
@@ -45,18 +44,11 @@ Quase tudo fica em **`js/config.js`**. Não precisa mexer no HTML.
 
 ### Logo e cores
 
-- O logo é o mascote (touro com o letreiro TAURUS RACING), tirado do case de marketing 2026/2027. Arquivos em `assets/img/`:
-  - `mascote.webp`: mascote completo com fundo transparente, usado na página inicial, no contato e na página do mascote;
-  - `mascote-cabeca.webp`: só a cabeça, usada no menu e no rodapé;
-  - `letreiro.webp`: o letreiro TAURUS RACING recortado do logo, usado ao lado da cabeça no menu; `letreiro-g.webp` é a versão grande, no rodapé;
-  - `favicon-32.png`, `favicon-192.png` e `apple-touch-icon.png`: ícones da aba do navegador e do celular.
-  - `mascote-pb.webp`: versão preto e branco; `mascote.png` e `mascote-pb.png`: arquivos para baixar na página do mascote;
-  - `mascote-cabeca-g.webp`: cabeça em tamanho maior;
+- O logo no site é só o letreiro TAURUS RACING (a equipe não usa mais o touro). Arquivos em `assets/img/`:
+  - `letreiro.webp`: o letreiro TAURUS RACING, usado no menu; `letreiro-g.webp` é a versão grande, no rodapé;
+  - `favicon-32.png`, `favicon-192.png`, `apple-touch-icon.png` e `og-image.jpg`: ícones da aba e imagem de compartilhamento. Hoje os ícones são só o número 38 e a imagem usa o letreiro com o carro; troque quando houver o arte oficial.
   - `camisetas-pretas.webp` e `camisetas-oficiais.webp`: as camisetas da temporada 26/27, tiradas do case de marketing;
   - `carro/tr04-*.webp`: o TR-04 recortado, em várias vistas (três quartos, lado, frente, trás, de cima, explodido e raio-X do chassi). São renderizações do modelo 3D do site (o do CAD), feitas com `tools/render-carro.html`. Quando houver fotos reais do carro, troque mantendo os nomes ou ajuste os `src`.
-  - `marca-2021.jpg`: marca antiga, mostrada na página do mascote.
-
-  As dicas do mascote (balão com a cabeça do touro) ficam nas páginas da oficina, do laboratório, do patrocínio e do processo seletivo, no elemento `<aside class="tip">`.
 
   As imagens vieram de uma ilustração com fundo escuro (não é vetor), recortada para o site. Quando a equipe tiver o arquivo vetorial ou um PNG transparente oficial, troque esses arquivos mantendo os nomes.
 - O visual segue a linguagem de cartaz de corrida: campos de cor chapados (preto `#0d0d0f`, o laranja do logo `#ff701f` e branco papel `#efeeea`), títulos em Archivo estreita, preta e itálica (como o letreiro do logo), texto na mesma Archivo, o mascote ou o carro recortados por cima e as duas barras inclinadas da camiseta antes de cada título. Sem degradês, sombras, bordas finas ou etiquetas em caixa alta. As cores, as fontes e os cinco tamanhos de letra ficam no topo de `css/style.css`. A pintura do carro 3D fica em `PINTURAS`, em `js/3d/tr04.js` (`taurus` é a pintura real do TR-04; as outras recolorem a camuflagem e são opções da garagem).
@@ -134,7 +126,6 @@ patrocinio.html         patrocínio
 processo-seletivo.html  faça parte
 contato.html            contato
 integrantes.html        integrantes (liderança e departamentos)
-mascote.html            mascote
 css/style.css           estilos (cores e fontes no topo)
 js/config.js            conteúdo editável
 js/main.js              menu, formulários, galeria, patrocinadores, contato

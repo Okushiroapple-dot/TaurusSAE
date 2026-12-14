@@ -195,6 +195,7 @@ export async function createStage(opts = {}) {
   glow.rotation.x = -Math.PI / 2;
   glow.scale.set(1.2, 0.72, 1);
   glow.position.y = 0.004;
+  glow.visible = false; // o anel laranja no piso parecia efeito de jogo: sai
   scene.add(glow);
 
   /* ---------- carro e fluxo de ar ---------- */
