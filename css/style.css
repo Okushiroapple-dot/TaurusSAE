@@ -8,6 +8,8 @@
 /* Fontes hospedadas no próprio site (licença OFL, ver assets/fonts) */
 @font-face { font-family: "Archivo"; font-style: normal; font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; src: url("../assets/fonts/archivo-latin-var.woff2") format("woff2"); }
 @font-face { font-family: "Archivo"; font-style: italic; font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; src: url("../assets/fonts/archivo-latin-italic-var.woff2") format("woff2"); }
+@font-face { font-family: "Unbounded"; font-style: normal; font-weight: 600; font-display: swap; src: url("../assets/fonts/unbounded-latin-600.woff2") format("woff2"); }
+@font-face { font-family: "Unbounded"; font-style: normal; font-weight: 800; font-display: swap; src: url("../assets/fonts/unbounded-latin-800.woff2") format("woff2"); }
 /* Só para as decalques do carro 3D (desenhadas em canvas); o texto do site não usa */
 @font-face { font-family: "Barlow Condensed"; font-style: italic; font-weight: 800; font-display: swap; src: url("../assets/fonts/barlow-condensed-latin-800-italic.woff2") format("woff2"); }
 @font-face { font-family: "Barlow Condensed"; font-style: normal; font-weight: 800; font-display: swap; src: url("../assets/fonts/barlow-condensed-latin-800-normal.woff2") format("woff2"); }
@@ -873,13 +875,52 @@ input[type="range"]:focus-visible::-webkit-slider-thumb { background: var(--oran
 .footer__slogan { margin: 0; font-family: var(--f-display); font-weight: 700; font-style: normal; font-stretch: 88%; font-size: var(--s-lead); line-height: 1; color: var(--orange); }
 
 
-/* ---------- assinatura da marca nos títulos grandes ---------- */
-.display, .h2, .poster__title, .closing__title, .giant {
-  font-weight: 800; font-style: italic; font-stretch: 68%; text-transform: uppercase;
-  letter-spacing: -0.005em;
+/* ---------- fonte de títulos: Unbounded (larga, geométrica) ---------- */
+:root { --f-title: "Unbounded", "Archivo", Arial, sans-serif; }
+.display, .h2, .poster__title, .closing__title, .giant, .tier h3, .why h3, .tally strong {
+  font-family: var(--f-title); font-weight: 800; font-style: normal; font-stretch: 100%;
+  text-transform: none; letter-spacing: -0.035em;
 }
-.h2 { font-size: clamp(2.75rem, 1.4rem + 4.2vw, 5.25rem); line-height: 0.92; }
-.poster__title { font-size: clamp(3.75rem, 1rem + 9.5vw, 10rem); line-height: 0.88; max-width: 11ch; }
-.closing__title { font-size: clamp(3.5rem, 1rem + 8vw, 8.5rem); line-height: 0.88; }
-.giant { font-size: 26cqw; line-height: 0.85; }
+.h2 { font-size: clamp(1.9rem, 1rem + 2.8vw, 3.5rem); line-height: 1.05; }
+.poster__title { font-size: clamp(2.5rem, 0.8rem + 5.2vw, 5.5rem); line-height: 1; max-width: 12ch; }
+.poster__title span { white-space: normal; }
+.poster--short .poster__title { font-size: clamp(2.25rem, 0.8rem + 4.6vw, 4.75rem); }
+.closing__title { font-size: clamp(2.5rem, 0.8rem + 5.6vw, 6rem); line-height: 1; max-width: 12ch; }
+.giant { font-size: 12.5cqw; line-height: 1; }
+.tier h3 { font-size: clamp(1.5rem, 1rem + 1.4vw, 2.25rem); line-height: 1; }
+.tally strong { font-size: clamp(1.6rem, 1rem + 1.6vw, 2.5rem); }
 .h3 { font-weight: 700; letter-spacing: 0; }
+@media (max-width: 900px) {
+  .poster__title, .poster--short .poster__title { font-size: clamp(2rem, 9vw, 3.25rem); }
+  .closing__title { font-size: clamp(2.25rem, 10vw, 3.5rem); }
+}
+
+/* ---------- chamada de patrocínio (home) ---------- */
+.call { background: var(--paper); color: var(--ink); }
+.call__in { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 72px); align-items: center; padding-top: clamp(56px, 8vw, 112px); padding-bottom: clamp(56px, 8vw, 112px); }
+.call__kicker { font-weight: 700; font-size: var(--s-small); letter-spacing: 0.12em; text-transform: uppercase; color: var(--orange-deep, #c24a00); margin: 0 0 16px; }
+.call__title { font-family: var(--f-title); font-weight: 800; letter-spacing: -0.035em; font-size: clamp(2rem, 1rem + 3.6vw, 4rem); line-height: 1.03; margin: 0 0 20px; }
+.call__title em { font-style: normal; background: var(--orange); padding: 0 0.12em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.call p.call__txt { font-size: var(--s-lead); line-height: 1.35; max-width: 44ch; margin: 0 0 28px; }
+.call__btns { display: flex; flex-wrap: wrap; gap: 10px; }
+.call__car { margin: 0; }
+.call__car img { width: 118%; max-width: none; height: auto; display: block; margin-left: -8%; }
+.call__facts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, auto); gap: 8px 28px; justify-content: start; margin-top: 32px; }
+.call__facts li { font-size: var(--s-small); line-height: 1.25; max-width: 14ch; }
+.call__facts strong { display: block; font-family: var(--f-title); font-weight: 800; font-size: 1.6rem; letter-spacing: -0.03em; line-height: 1; margin-bottom: 4px; }
+@media (max-width: 900px) { .call__in { grid-template-columns: 1fr; } .call__car img { width: 100%; margin: 0; } }
+
+/* ---------- página de patrocínio ---------- */
+.proof { background: var(--black-2); }
+.proof__in { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; padding-top: 36px; padding-bottom: 36px; }
+.proof strong { display: block; font-family: var(--f-title); font-weight: 800; letter-spacing: -0.03em; font-size: clamp(1.6rem, 1rem + 1.8vw, 2.6rem); line-height: 1; color: var(--orange); margin-bottom: 6px; }
+.proof span { font-size: var(--s-small); line-height: 1.3; }
+@media (max-width: 700px) { .proof__in { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.sp-head { max-width: 40ch; margin-bottom: clamp(28px, 4vw, 48px); }
+.tiers--quatro .tier { min-height: 0; align-self: stretch; }
+.tier__tag { display: inline-block; font-size: var(--s-small); font-weight: 700; margin: 0 0 14px; opacity: 0.8; }
+.tier li { line-height: 1.3; }
+.sp-extra { display: flex; flex-wrap: wrap; gap: 8px 32px; align-items: baseline; justify-content: space-between; margin-top: 28px; }
+.sp-extra p { margin: 0; font-size: var(--s-lead); max-width: 52ch; }
+@media (max-width: 900px) { .tiers--quatro { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .tiers--quatro { grid-template-columns: 1fr; } }
