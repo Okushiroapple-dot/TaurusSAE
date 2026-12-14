@@ -510,7 +510,7 @@ export function roadTireTextures() {
   band(0, 0.1);
   band(0.9, 1);
   // letreiro em relevo no flanco externo (v ≈ 0.25), preto sobre preto
-  const label = "TOURING  ·  175/65 R14  ·  ";
+  const label = "TOURING  ·  175/70 R13  ·  ";
   g.font = b.font = `700 ${Math.round(H * 0.06)}px "Barlow Condensed", "Arial Narrow", sans-serif`;
   const stretch = 1.5;
   const unit = g.measureText(label).width * stretch;

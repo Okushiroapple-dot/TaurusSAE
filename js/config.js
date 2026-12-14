@@ -92,7 +92,7 @@ window.TAURUS = {
     categoria: "Fórmula SAE · Combustão",
     ficha: [
       { rotulo: "Chassi", valor: "", texto: "Treliça de tubos de aço soldados, com arcos de proteção e atenuador de impacto conforme o regulamento." },
-      { rotulo: "Suspensão", valor: "", texto: "Duplo A nas quatro rodas com coilovers de ação direta, geometria calculada para o traçado travado das provas." },
+      { rotulo: "Suspensão", valor: "", texto: "Duplo A nas quatro rodas com pullrod e balancim comprimindo o amortecedor, geometria calculada para o traçado travado das provas." },
       { rotulo: "Motor", valor: "", texto: "Motor de motocicleta, limitado por restritor de admissão exigido pela regra." },
       { rotulo: "Transmissão", valor: "", texto: "Câmbio sequencial do próprio motor e transmissão final por corrente." },
       { rotulo: "Freios", valor: "", texto: "Disco nas quatro rodas, com duplo circuito hidráulico e balanço ajustável." },
@@ -210,7 +210,7 @@ window.TAURUS = {
    */
   galeria: [
     // imagens do TR-04 geradas a partir do modelo 3D da equipe; troque por fotos reais quando houver
-    { src: "assets/img/carro/tr04-xray.webp", legenda: "TR-04 em 3D: o chassi tubular, em laranja, por dentro da carenagem" },
+    { src: "assets/img/carro/tr04-xray.webp", legenda: "TR-04 em 3D: raio-X, com chassi, motor e suspensão por dentro da carenagem" },
     { src: "assets/img/carro/tr04-explodido.webp", legenda: "TR-04 em 3D: vista explodida" },
     { src: "assets/img/carro/tr04-lado.webp", legenda: "TR-04 em 3D: vista lateral" },
     { src: "assets/img/carro/tr04-frente.webp", legenda: "TR-04 em 3D: de frente, com a asa dianteira" },

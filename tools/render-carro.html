@@ -1,28 +1,34 @@
 <!doctype html>
 <!--
-  Gera as imagens recortadas do TR-04 (assets/img/carro/) a partir do modelo 3D do site.
+  Gera as imagens recortadas do TR-04 (assets/img/carro/) a partir do modelo 3D do site (o do CAD, js/3d/tr04.js).
   Sirva a raiz do repositório (python3 -m http.server) e abra tools/render-carro.html.
-  No console: window.shot([x, y, z] da câmera, [x, y, z] do alvo, fov, { explode, xray, driver, highlight })
+  No console: await window.shot([x, y, z] da câmera, [x, y, z] do alvo, fov, { explode, xray, vista }, [x, y, z] do "para cima" da câmera)
   devolve um PNG transparente (data URL). Depois corte as bordas e converta para WebP.
+  Exemplo da vista de cima, com o bico para baixo: await shot([0.01, 6, 0.02], [0.4, 0.4, 0], 22, {}, [-1, 0, 0])
 -->
 <html><body style="margin:0;background:transparent">
 <script type="module">
 import * as THREE from "../vendor/three.bundle.min.js";
-import { buildCar } from "../js/3d/car.js";
+import { buildTR04 } from "../js/3d/tr04.js";
 import { studioEnvironment } from "../js/3d/textures.js";
 const W = 2000, H = 1400;
 const canvas = document.createElement("canvas"); canvas.width = W; canvas.height = H; document.body.appendChild(canvas);
 const r = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true });
 r.setSize(W, H, false); r.setClearColor(0x000000, 0);
-r.outputColorSpace = THREE.SRGBColorSpace; r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.05;
+r.outputColorSpace = THREE.SRGBColorSpace; r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.25;
 const scene = new THREE.Scene(); scene.environment = studioEnvironment(r);
-const key = new THREE.DirectionalLight("#fff", 1.8); key.position.set(2.5, 7, 3); scene.add(key);
-const car = buildCar({ carNumber: "38", carName: "TR-04" }); scene.add(car.root);
-car.apply(0);
+const key = new THREE.DirectionalLight("#fff", 1.6); key.position.set(2.5, 7, 3); scene.add(key);
+const car = await buildTR04({ base: "../assets/tr04/" }); scene.add(car.root);
 const cam = new THREE.PerspectiveCamera(28, W / H, 0.05, 60);
-window.shot = (pos, tgt, fov = 28, st = {}) => { Object.assign(car.state, { explode: 0, xray: 0, driver: 1, highlight: {} }, st);
-  cam.fov = fov; cam.position.set(...pos); cam.lookAt(new THREE.Vector3(...tgt)); cam.updateProjectionMatrix();
-  car.apply(1); r.render(scene, cam); return canvas.toDataURL("image/png");
+window.shot = async (pos, tgt, fov = 28, st = {}, up = [0, 1, 0]) => {
+  const { vista, ...estado } = st;
+  Object.assign(car.state, { explode: 0, xray: 0, heat: 0, brake: 0, spin: 0, demo: "", highlight: {} }, estado);
+  car.setVista(vista || {});
+  cam.up.set(...up); cam.fov = fov; cam.position.set(...pos); cam.lookAt(new THREE.Vector3(...tgt)); cam.updateProjectionMatrix();
+  // a transparência dos sistemas translúcidos "chega" aos poucos: roda o carro até assentar
+  for (let i = 0; i < 60; i++) car.apply(i * 0.1);
+  r.render(scene, cam);
+  return canvas.toDataURL("image/png");
 };
 window.ready = true;
 </script></body></html>

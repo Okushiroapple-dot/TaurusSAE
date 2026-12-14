@@ -24,8 +24,8 @@ export function createAirflow(bodyStations, count = 900) {
     if (b && az < b.w + 0.04) h = Math.max(h, b.yt * (1 - Math.pow(az / (b.w + 0.04), 4) * 0.4));
     // arco principal / capacete / admissão
     if (x < -0.05 && x > -0.9 && az < 0.22) h = Math.max(h, x > -0.35 ? 1.02 - Math.abs(x + 0.2) * 0.4 : 0.8);
-    // radiador exposto no lado direito
-    if (z > 0.3 && z < 0.52 && x > -0.5 && x < -0.2) h = Math.max(h, 0.55);
+    // radiador exposto no lado esquerdo
+    if (z < -0.3 && z > -0.52 && x > -0.5 && x < -0.2) h = Math.max(h, 0.55);
     for (const xc of [0.8, -0.76]) {
       const dx = x - xc;
       if (az > 0.5 && az < 0.72 && Math.abs(dx) < R) h = Math.max(h, R + Math.sqrt(R * R - dx * dx));

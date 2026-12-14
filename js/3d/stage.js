@@ -6,7 +6,7 @@
  *   sponsor → prévia do logo do patrocinador na lateral do carro
  */
 import * as THREE from "../../vendor/three.bundle.min.js";
-import { buildCar } from "./car.js";
+import { buildTR04 } from "./tr04.js";
 import { createAirflow } from "./airflow.js";
 import { EngineAudio } from "./engine-audio.js";
 import { PARTS, VIEWS } from "./parts.js";
@@ -116,18 +116,21 @@ const V3 = (a) => new THREE.Vector3(a[0], a[1], a[2]);
 /* passos da abertura: câmera + estado do carro */
 // shift: desloca o carro na horizontal (fração da largura) para abrir espaço ao texto;
 // sy: o mesmo na vertical, usado em telas em pé (celular)
+// parte: sistema de PARTS que define o que aparece e o que se move naquele passo
+// afasta a câmera de um enquadramento (a abertura tem o texto ao lado do carro)
+const longe = (c, k) => ({ pos: c.pos.map((v, i) => c.tgt[i] + (v - c.tgt[i]) * k), tgt: c.tgt });
 const STEPS = [
   { cam: { pos: [4.5, 1.45, 4.3], tgt: [0.15, 0.38, 0] }, st: {}, orbit: 1, shift: 0.2, sy: -0.26 },
   { cam: { pos: [0.15, 0.8, 6.4], tgt: [0, 0.5, 0] }, st: { spin: 16, roll: 1 }, shift: 0.16, sy: 0.17 },
-  { cam: { pos: [3.0, 3.5, 3.1], tgt: [0.05, 0.3, 0] }, st: { xray: 1, hl: { chassi: 1 } }, shift: -0.15, sy: 0.17 },
-  { cam: { pos: [1.95, 0.85, 2.05], tgt: [0.78, 0.3, 0.45] }, st: { xray: 0.7, heaveAmp: 0.028, steerAmp: 0.22, hl: { suspensao: 1 } }, shift: 0.15, sy: 0.17 },
-  { cam: { pos: [1.0, 2.3, 2.5], tgt: [-0.5, 0.45, 0] }, st: { xray: 0.3, heat: 0.9, spin: 10, hl: { powertrain: 1, admissao: 0.7 } }, shift: -0.15, sy: 0.17 },
-  { cam: { pos: [0.6, 1.15, 6.7], tgt: [0.3, 0.64, 0] }, st: { air: 1, spin: 18, roll: 1, hl: { aero: 0.8 } }, shift: 0.15, sy: 0.17 },
+  { cam: longe(PARTS.chassi.cam, 1.15), st: { hl: { chassi: 1 } }, parte: "chassi", shift: -0.15, sy: 0.17 },
+  { cam: longe(PARTS.suspensao.cam, 1.25), st: { hl: { suspensao: 1 } }, parte: "suspensao", shift: 0.15, sy: 0.17 },
+  { cam: longe(PARTS.powertrain.cam, 1.35), st: { heat: 0.9, spin: 10, hl: { powertrain: 1, admissao: 0.7 } }, parte: "powertrain", shift: -0.15, sy: 0.17 },
+  { cam: longe(PARTS.aero.cam, 1.05), st: { air: 1, spin: 18, roll: 1, hl: { aero: 0.8 } }, parte: "aero", shift: 0.15, sy: 0.17 },
   { cam: { pos: [5.4, 3.9, 5.6], tgt: [0, 0.85, 0] }, st: { explode: 1, driver: 0 }, shift: -0.14, sy: 0.17 },
 ];
 const DEF = { explode: 0, xray: 0, air: 0, heaveAmp: 0, steerAmp: 0, spin: 0, heat: 0, driver: 1, brake: 0, roll: 0 };
 
-export function createStage(opts = {}) {
+export async function createStage(opts = {}) {
   const probe = document.createElement("canvas");
   const gl = probe.getContext("webgl2") || probe.getContext("webgl");
   if (!gl) return null;
@@ -145,7 +148,7 @@ export function createStage(opts = {}) {
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, lowPower ? 1.5 : 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 0.95;
+  renderer.toneMappingExposure = 1.2;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFShadowMap;
   renderer.setClearColor("#0d0d0f", 1);
@@ -195,7 +198,15 @@ export function createStage(opts = {}) {
   scene.add(glow);
 
   /* ---------- carro e fluxo de ar ---------- */
-  const car = buildCar({ carNumber: String(opts.carNumber || 38), carName: opts.carName || "TR-04" });
+  // TR-04 do CAD; se o arquivo não carregar, cai no carro antigo (desenhado em código)
+  let car;
+  try {
+    car = await buildTR04({ base: "assets/tr04/" });
+  } catch (err) {
+    console.warn("TR-04 do CAD indisponível, usando o carro antigo.", err);
+    const { buildCar } = await import("./car.js");
+    car = buildCar({ carNumber: String(opts.carNumber || 38), carName: opts.carName || "TR-04" });
+  }
   scene.add(car.root);
   const air = createAirflow(car.bodyProfile, lowPower ? 450 : 1000);
   scene.add(air.object);
@@ -216,7 +227,7 @@ export function createStage(opts = {}) {
   controls.enableDamping = true;
   controls.dampingFactor = 0.08;
   controls.maxPolarAngle = Math.PI / 2 - 0.04;
-  controls.minDistance = 1.2;
+  controls.minDistance = 0.9;
   controls.maxDistance = 9;
   controls.target.set(0, 0.38, 0);
   canvas.style.touchAction = "pan-y";
@@ -285,6 +296,13 @@ export function createStage(opts = {}) {
 
   /* ---------- estado ---------- */
   const S = car.state;
+  // carro do CAD: o palco diz o que mostrar; o carro antigo ignora
+  let vistaAtual = null;
+  function setVista(v) {
+    if (vistaAtual === v) return;
+    vistaAtual = v;
+    if (car.setVista) car.setVista(v || {});
+  }
   const target = { explode: 0, xray: 0, air: 0, heave: 0, steer: 0, driver: 1, brake: 0, heat: 0 };
   const hlTarget = {};
   let spinRate = 0, time = 0, last = performance.now();
@@ -359,6 +377,10 @@ export function createStage(opts = {}) {
     target.heave = mix("heaveAmp") * Math.sin(time * 3.2);
     target.steer = mix("steerAmp") * Math.sin(time * 1.3);
     spinRate = mix("spin");
+    // o que aparece e o que se move vem do passo mais próximo
+    const near = u < 0.5 ? A : B;
+    setVista(near.parte ? PARTS[near.parte].vista : null);
+    S.demo = near.parte ? PARTS[near.parte].estado.demo || "" : "";
     const roll = mix("roll");
     if (roll > 0.01) {
       // a textura cobre 4 m e anda na velocidade da roda. O carro aponta para +x,
@@ -455,9 +477,11 @@ export function createStage(opts = {}) {
     target.explode = G.explode;
     target.xray = Math.max(G.xray, part.xray || 0);
     target.air = Math.max(G.air, part.air || 0);
+    setVista(G.sel ? PARTS[G.sel].vista : null);
+    S.demo = part.demo || "";
     target.driver = G.driver * (1 - smooth(0.1, 0.3, G.explode));
     target.brake = part.brake || 0;
-    target.heave = part.demo === "heave" ? 0.026 * Math.sin(time * 3.2) : G.heave;
+    target.heave = G.heave;
     target.steer = G.steer;
     for (const k in hlTarget) hlTarget[k] = 0;
     if (G.sel) hlTarget[G.sel] = 1;
@@ -501,16 +525,20 @@ export function createStage(opts = {}) {
   }
 
   /* ---------- modo: patrocinador ---------- */
+  // o TR-04 do CAD leva o adesivo na placa lateral da asa dianteira; o carro antigo, na lateral da carenagem
+  const sponsorView = car.setVista ? { tgt: [1.4, 0.3, 0.6], off: [0.5, 0.25, 2.0] } : { tgt: [0.22, 0.3, 0.36], off: [0.3, 0.22, 2.05] };
   function updateSponsor() {
     const ang = Math.sin(time * 0.25) * 0.28;
-    _t.set(0.22, 0.3, 0.36);
-    _p.set(0.3, 0.22, 2.05).applyAxisAngle(THREE.Object3D.DEFAULT_UP, ang).add(_t);
+    _t.set(...sponsorView.tgt);
+    _p.set(...sponsorView.off).applyAxisAngle(THREE.Object3D.DEFAULT_UP, ang).add(_t);
     fit(_p, _t);
     camera.position.copy(_p);
     camera.lookAt(_t);
     Object.assign(target, { explode: 0, xray: 0, air: 0, heave: 0, steer: 0, driver: 1, brake: 0, heat: 0 });
     for (const k in hlTarget) hlTarget[k] = 0;
     spinRate = 0;
+    setVista(null);
+    S.demo = "";
   }
 
   function onEnter(name, prev) {
@@ -578,6 +606,8 @@ export function createStage(opts = {}) {
     S.steer = lerp(S.steer, target.steer, 1 - Math.exp(-dt * 8));
     for (const key of new Set([...Object.keys(hlTarget), ...Object.keys(S.highlight)])) S.highlight[key] = lerp(S.highlight[key] || 0, hlTarget[key] || 0, k);
     S.spin += spinRate * dt;
+    S.rpm = eng.on ? eng.rpm : 0;
+    S.throttle = eng.on ? eng.throttle : 0;
     car.apply(time);
     air.update(dt, S.air);
     glow.material.opacity = 0.14 + 0.12 * S.heat + 0.05 * Math.sin(time * 2);
