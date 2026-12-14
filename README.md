@@ -9,18 +9,17 @@ HTML, CSS e JavaScript puros, sem etapa de build. O 3D usa [Three.js](https://th
 | Página | Arquivo | O que tem |
 | --- | --- | --- |
 | Início | `index.html` | Página de apresentação, curta de propósito: abertura com o TR-04 em 3D, o que é o projeto (com uma ficha rápida), o que a equipe faz, os objetivos e um convite para o processo seletivo e o patrocínio |
-| Oficina 3D | `oficina.html` | Tour com rolagem guiada: a câmera passa pela carenagem, pelo chassi em raio-X, pela suspensão, pelo motor com o escape aquecido, pelo fluxo de ar nas asas e termina na vista explodida. Depois, a garagem: girar o carro, raio-X, vista explodida, direção, suspensão, pintura, pontos clicáveis, partida no motor com conta-giros e som, e modo foto com traçado de raios |
+| Oficina 3D | `oficina.html` | Tour com rolagem guiada: a câmera passa pela carenagem, pelo chassi em raio-X, pela suspensão, pelo motor com o escape aquecido, pelo fluxo de ar nas asas e termina na vista explodida. Depois, a garagem: girar o carro, raio-X, vista explodida, direção, suspensão, pintura, pontos clicáveis (chassi, suspensão, freios, motor, direção, pedais, painel da FT, elétrica...), partida no motor com conta-giros e som, e modo foto com traçado de raios |
 | Laboratório | `laboratorio.html` | Volta de autocross com mapa animado e diagrama g-g, aceleração de 75 m, skidpad e geometria de suspensão duplo A com pontos arrastáveis. `laboratorio.html#suspensao` (ou `#aceleracao`, `#skidpad`) abre direto na aba |
 | Competição | `competicao.html` | Provas estáticas e dinâmicas da Fórmula SAE Brasil, linha do tempo desde 2015 e galeria |
 | Patrocínio | `patrocinio.html` | Cotas, logos dos parceiros e uma prévia 3D: a empresa escolhe o logo e vê na lateral do carro (a imagem não sai do navegador) |
 | Integrantes | `integrantes.html` | Liderança (capitã, vice e diretores) e os departamentos, cada um com diretor em destaque e os membros. Atalhos para cada departamento no topo. Quem não tem foto ganha um avatar ilustrado gerado a partir do nome |
 | Faça parte | `processo-seletivo.html` | Situação do processo seletivo, requisitos, formulário da lista de interesse, o que o aluno ganha participando, e as áreas da equipe |
 | Contato | `contato.html` | Redes, mapa e formulário de mensagem. `contato.html?assunto=Patrocínio` já abre com o assunto escolhido (é para onde vai o botão "Pedir proposta") |
-| Mascote | `mascote.html` | Por que um touro, a marca antiga de 2021, as versões colorida e preto e branco para baixar (PNG transparente), guia de uso e onde o mascote aparece. Fica no rodapé e na página inicial, fora do menu principal |
 
 O menu e o rodapé se repetem no topo e no fim de cada arquivo `.html`. Para mudar um link do menu, mude em todos os arquivos. O 3D só é baixado nas páginas que mostram o carro (início, oficina e patrocínio).
 
-O modelo 3D é o TR-04 redesenhado em código a partir de fotos do carro, então as medidas são aproximadas. Os números das simulações são típicos de um Fórmula SAE a combustão, não os do carro da equipe.
+O modelo 3D é o TR-04 montado com as peças exportadas do CAD (geometria simplificada, 5 MB em `assets/tr04/cad.gz.bin`). Pintura, adesivos, mangueiras, parafusos das bandejas, a tela da FT e o fluxo de ar são ilustrativos. Os números das simulações são típicos de um Fórmula SAE a combustão, não os do carro da equipe.
 
 ## Como atualizar o conteúdo
 
@@ -45,21 +44,14 @@ Quase tudo fica em **`js/config.js`**. Não precisa mexer no HTML.
 
 ### Logo e cores
 
-- O logo é o mascote (touro com o letreiro TAURUS RACING), tirado do case de marketing 2026/2027. Arquivos em `assets/img/`:
-  - `mascote.webp`: mascote completo com fundo transparente, usado na página inicial, no contato e na página do mascote;
-  - `mascote-cabeca.webp`: só a cabeça, usada no menu e no rodapé;
-  - `letreiro.webp`: o letreiro TAURUS RACING recortado do logo, usado ao lado da cabeça no menu; `letreiro-g.webp` é a versão grande, no rodapé;
-  - `favicon-32.png`, `favicon-192.png` e `apple-touch-icon.png`: ícones da aba do navegador e do celular.
-  - `mascote-pb.webp`: versão preto e branco; `mascote.png` e `mascote-pb.png`: arquivos para baixar na página do mascote;
-  - `mascote-cabeca-g.webp`: cabeça em tamanho maior;
+- O logo no site é só o letreiro TAURUS RACING (a equipe não usa mais o touro). Arquivos em `assets/img/`:
+  - `letreiro.webp`: o letreiro TAURUS RACING, usado no menu; `letreiro-g.webp` é a versão grande, no rodapé;
+  - `favicon-32.png`, `favicon-192.png`, `apple-touch-icon.png` e `og-image.jpg`: ícones da aba e imagem de compartilhamento. Hoje os ícones são só o número 38 e a imagem usa o letreiro com o carro; troque quando houver o arte oficial.
   - `camisetas-pretas.webp` e `camisetas-oficiais.webp`: as camisetas da temporada 26/27, tiradas do case de marketing;
-  - `carro/tr04-*.webp`: o TR-04 recortado, em várias vistas (três quartos, lado, frente, trás, de cima, explodido e raio-X do chassi). São renderizações do modelo 3D do site, feitas com `tools/render-carro.html`. Quando houver fotos reais do carro, troque mantendo os nomes ou ajuste os `src`.
-  - `marca-2021.jpg`: marca antiga, mostrada na página do mascote.
-
-  As dicas do mascote (balão com a cabeça do touro) ficam nas páginas da oficina, do laboratório, do patrocínio e do processo seletivo, no elemento `<aside class="tip">`.
+  - `carro/tr04-*.webp`: o TR-04 recortado, em várias vistas (três quartos, lado, frente, trás, de cima, explodido e raio-X do chassi). São renderizações do modelo 3D do site (o do CAD), feitas com `tools/render-carro.html`. Quando houver fotos reais do carro, troque mantendo os nomes ou ajuste os `src`.
 
   As imagens vieram de uma ilustração com fundo escuro (não é vetor), recortada para o site. Quando a equipe tiver o arquivo vetorial ou um PNG transparente oficial, troque esses arquivos mantendo os nomes.
-- O visual segue a linguagem de cartaz de corrida: campos de cor chapados (preto `#0d0d0f`, o laranja do logo `#ff701f` e branco papel `#efeeea`), títulos em Archivo estreita, preta e itálica (como o letreiro do logo), texto na mesma Archivo, o mascote ou o carro recortados por cima e as duas barras inclinadas da camiseta antes de cada título. Sem degradês, sombras, bordas finas ou etiquetas em caixa alta. As cores, as fontes e os cinco tamanhos de letra ficam no topo de `css/style.css`. A pintura do carro 3D fica em `PAINTS`, em `js/3d/car.js` (`taurus` é a pintura real do TR-04; as outras são opções da garagem).
+- O visual segue a linguagem de cartaz de corrida: campos de cor chapados (preto `#0d0d0f`, o laranja do logo `#ff701f` e branco papel `#efeeea`), títulos em Archivo estreita, preta e itálica (como o letreiro do logo), texto na mesma Archivo, o mascote ou o carro recortados por cima e as duas barras inclinadas da camiseta antes de cada título. Sem degradês, sombras, bordas finas ou etiquetas em caixa alta. As cores, as fontes e os cinco tamanhos de letra ficam no topo de `css/style.css`. A pintura do carro 3D fica em `PINTURAS`, em `js/3d/tr04.js` (`taurus` é a pintura real do TR-04; as outras recolorem a camuflagem e são opções da garagem).
 - A imagem que aparece quando o link é compartilhado é `assets/img/og-image.jpg` (1200×630).
 
 ## Ver no computador
@@ -134,18 +126,20 @@ patrocinio.html         patrocínio
 processo-seletivo.html  faça parte
 contato.html            contato
 integrantes.html        integrantes (liderança e departamentos)
-mascote.html            mascote
 css/style.css           estilos (cores e fontes no topo)
 js/config.js            conteúdo editável
 js/main.js              menu, formulários, galeria, patrocinadores, contato
 js/forms.js             envio dos formulários para o Firestore
 js/integrantes.js       página de integrantes e avatares ilustrados
 js/app.js               liga o 3D e o laboratório
-js/3d/car.js            modelo 3D do carro (chassi, suspensão, motor, asas, pintura)
+js/3d/tr04.js           liga o TR-04 do CAD ao palco: animação de cada setor, pintura, brilhos e adesivo de patrocínio
+js/3d/car_cad.js        monta o TR-04 a partir de cad.gz.bin (peças, camuflagem, adesivos, mangueiras e movimentos). Veio da entrega de marketing; não mexa na geometria aqui
+js/3d/tr04_loader.js    baixa cad.gz.bin e os adesivos e chama car_cad.js
+js/3d/car.js            carro antigo desenhado em código: só entra se o CAD não carregar
 js/3d/stage.js          cena, luzes, câmera guiada pela rolagem, garagem e prévia do patrocinador
 js/3d/airflow.js        visualização do fluxo de ar
 js/3d/engine-audio.js   som do motor (Web Audio)
-js/3d/parts.js          textos dos sistemas na garagem
+js/3d/parts.js          textos, câmeras e o que mostrar de cada sistema na garagem
 js/3d/textures.js       texturas e estúdio gerados em código
 js/3d/photo.js          modo foto (path tracing)
 js/lab/physics.js       modelo do carro, volta, aceleração e skidpad
@@ -160,6 +154,7 @@ firestore.rules         regras de segurança do Firestore
 assets/fonts/           Archivo (texto do site); Barlow Condensed e Inter (só nas decalques do carro 3D). Licença OFL
 assets/img/             logo, favicon, imagem de compartilhamento, camisetas
 assets/img/carro/       o TR-04 recortado em várias vistas
+assets/tr04/            geometria do CAD (cad.gz.bin) e adesivos do carro (PNG)
 ```
 
 Para atualizar o Three.js, o path tracer e o Firebase: `bash tools/build-vendor.sh` (precisa de Node.js).
@@ -167,6 +162,7 @@ Para atualizar o Three.js, o path tracer e o Firebase: `bash tools/build-vendor.
 ## Gráficos
 
 - Iluminação de estúdio gerada em código (softboxes e faixas de luz que desenham os reflexos longos na pintura).
+- O TR-04 do CAD usa materiais simples (aço, alumínio, borracha, camuflagem desenhada em código). A lista abaixo descreve o carro antigo, que só aparece se o CAD não carregar.
 - Materiais físicos: preto fosco da carenagem, camuflado laranja e cinza das asas com os patrocinadores, fibra de carbono em sarja com relevo, alumínio usinado, alumínio fundido, pneu de rua com banda de rodagem e letreiro no flanco, escape com a coloração do calor e disco de freio furado. Todas as texturas são desenhadas em canvas (`js/3d/textures.js`).
 - No computador: piso com reflexo, oclusão de ambiente (GTAO), antisserrilhado por multiamostragem, bloom, vinheta e grão de filme. A sombra de contato funciona em todos os aparelhos.
 - Modo foto: path tracing com [three-gpu-pathtracer](https://github.com/gkjohnson/three-gpu-pathtracer). O módulo só é baixado quando alguém liga o modo foto. A imagem fica mais limpa a cada amostra; numa placa de vídeo comum fica boa em alguns segundos.

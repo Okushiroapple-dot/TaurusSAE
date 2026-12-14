@@ -111,7 +111,6 @@
   <header class="nav" id="nav">
     <div class="container nav__inner">
       <a href="index.html" class="brand" aria-label="Taurus Racing, página inicial">
-        <img src="assets/img/mascote-cabeca.webp" alt="" width="44" height="44" />
         <img class="brand__word" src="assets/img/letreiro.webp" alt="" width="480" height="111" />
       </a>
       <nav class="nav__links" id="nav-links" aria-label="Páginas">
@@ -134,11 +133,11 @@
     <section class="story" id="topo" aria-label="O TR-04 por dentro">
       <div class="story__sticky">
         <div class="stage stage--story" id="stage-story">
-          <div class="stage__fallback"><img src="assets/img/carro/tr04-tres4.webp" alt="" width="1400" height="815" /></div>
+          <div class="stage__fallback"><img src="assets/img/carro/tr04-tres4.webp" alt="" width="1400" height="748" /></div>
         </div>
         <div class="story__tags" aria-hidden="true">
           <span class="tag3d" data-tag-step="2" data-anchor="chassi">Treliça de aço</span>
-          <span class="tag3d" data-tag-step="3" data-anchor="suspensao">Bandejas + coilover</span>
+          <span class="tag3d" data-tag-step="3" data-anchor="suspensao">Pullrod + balancim</span>
           <span class="tag3d" data-tag-step="4" data-anchor="admissao">Restritor de 20 mm</span>
           <span class="tag3d" data-tag-step="5" data-anchor="aero">Asa traseira de 2 elementos</span>
         </div>
@@ -170,8 +169,8 @@
           </article>
 
           <article class="story__step" data-step="3">
-            <h2 class="story__h">Duplo A com coilover</h2>
-            <p>Duas bandejas em A seguram cada roda. O conjunto de mola e amortecedor (coilover) liga a bandeja direto ao chassi, sem balancim. A geometria das bandejas decide quanto a roda inclina nas curvas.</p>
+            <h2 class="story__h">Duplo A com pullrod</h2>
+            <p>Duas bandejas em A seguram cada roda. Um tirante (pullrod) liga a parte de cima da manga a um balancim preso embaixo do chassi, e o balancim comprime o amortecedor. A geometria das bandejas decide quanto a roda inclina nas curvas.</p>
             <a class="link" href="laboratorio.html#suspensao">Mexa na geometria no laboratório →</a>
           </article>
 
@@ -212,10 +211,6 @@
         <div class="section__head reveal">
           <h2 class="h2">Abra o carro você mesmo</h2>
           <p class="section__sub">Gire o carro, ligue o raio-X, separe as peças, esterce as rodas e dê a partida no motor. Os pontos laranja explicam cada sistema.</p>
-          <aside class="tip reveal" aria-label="Dica do mascote">
-            <img src="assets/img/mascote-cabeca.webp" alt="" width="64" height="64" loading="lazy" />
-            <p>Clique nos pontos laranja do carro e eu explico cada sistema. No painel ao lado dá até para dar a partida no motor.</p>
-          </aside>
         </div>
       </div>
       <div class="container garage__wrap">
@@ -229,7 +224,10 @@
             <button type="button" class="hot3d" data-anchor="escape"><i></i><span>Escape</span></button>
             <button type="button" class="hot3d" data-anchor="transmissao"><i></i><span>Transmissão</span></button>
             <button type="button" class="hot3d" data-anchor="aero"><i></i><span>Aerodinâmica</span></button>
-            <button type="button" class="hot3d" data-anchor="cockpit"><i></i><span>Cockpit</span></button>
+            <button type="button" class="hot3d" data-anchor="cockpit"><i></i><span>Painel</span></button>
+            <button type="button" class="hot3d" data-anchor="direcao"><i></i><span>Direção</span></button>
+            <button type="button" class="hot3d" data-anchor="pedais"><i></i><span>Pedais</span></button>
+            <button type="button" class="hot3d" data-anchor="eletrica"><i></i><span>Elétrica</span></button>
           </div>
           <div class="garage__views" role="group" aria-label="Vistas">
             <button type="button" data-view="34" class="is-active">3/4</button>
@@ -260,7 +258,7 @@
             </svg>
             <div class="tach__read"><strong id="tach-rpm">0</strong><span>rpm</span></div>
           </div>
-          <p class="garage__note">TR-04 redesenhado em código a partir de fotos do carro. As medidas são aproximadas.</p>
+          <p class="garage__note">TR-04 montado a partir do CAD do carro, com a geometria simplificada. Pintura, mangueiras e valores da tela são ilustrativos.</p>
           <div class="photo-hud" id="photo-hud" hidden><span class="dot"></span> Renderizando · <strong id="photo-samples">0</strong> amostras</div>
           <div class="stage__fallback stage__fallback--msg"><p>Seu navegador não conseguiu abrir o 3D (WebGL). Tente pelo Chrome, Edge, Firefox ou Safari atualizados.</p></div>
         </div>
@@ -271,7 +269,6 @@
             <div class="toggles">
               <button type="button" class="toggle" data-toggle="xray" aria-pressed="false"><i></i>Raio-X</button>
               <button type="button" class="toggle" data-toggle="air" aria-pressed="false"><i></i>Fluxo de ar</button>
-              <button type="button" class="toggle" data-toggle="driver" aria-pressed="true"><i></i>Piloto</button>
             </div>
           </fieldset>
           <label class="ctrl range">
@@ -334,7 +331,6 @@
             <li><a href="index.html">Início</a></li>
             <li><a href="integrantes.html">Integrantes</a></li>
             <li><a href="competicao.html">Competição</a></li>
-            <li><a href="mascote.html">Mascote</a></li>
           </ul>
         </nav>
         <nav class="footer__col" aria-labelledby="f-carro">

@@ -52,7 +52,7 @@ if (storyHost || garageHost || sponsorHost) {
       ].map((f) => document.fonts.load(f))).catch(() => {});
     }
     const { createStage } = await import("./3d/stage.js");
-    stage = createStage({
+    stage = await createStage({
       carNumber: (cfg.carro && cfg.carro.numero) || (cfg.equipe && cfg.equipe.numeroCarro) || 38,
       carName: (cfg.carro && cfg.carro.nome) || "TR-04",
       story: { section: $("#topo"), host: storyHost, bar: $("#story-bar") },
@@ -265,7 +265,7 @@ file && file.addEventListener("change", () => {
     stage.sponsor(c);
     URL.revokeObjectURL(url);
     reset.hidden = false;
-    status.textContent = "Pronto. Sua marca está na lateral do TR-04.";
+    status.textContent = "Pronto. Sua marca está na asa dianteira do TR-04.";
   };
   img.onerror = () => { status.textContent = "Não consegui abrir essa imagem. Tente um PNG ou JPG."; };
   img.src = url;

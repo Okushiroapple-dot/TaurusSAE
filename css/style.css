@@ -131,8 +131,7 @@ p { margin: 0 0 1em; }
 .nav { position: fixed; inset: 0 0 auto 0; z-index: 100; height: var(--nav-h); background: var(--black); }
 .nav__inner { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .brand { display: flex; align-items: center; gap: 10px; flex-shrink: 0; text-decoration: none; }
-.brand img:first-child { width: 40px; height: 40px; }
-.brand__word { display: block; height: 26px; width: auto; }
+.brand__word { display: block; height: 30px; width: auto; }
 .nav__links { display: flex; align-items: center; gap: clamp(14px, 1.6vw, 26px); }
 .nav__links a:not(.btn) {
   white-space: nowrap; text-decoration: none;
@@ -184,7 +183,7 @@ main { display: block; }
 .poster__band .container { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px 48px; padding-top: 28px; padding-bottom: 32px; }
 .poster__lead { font-size: var(--s-lead); line-height: 1.3; max-width: 40ch; margin: 0; }
 .poster__actions { display: flex; flex-wrap: wrap; gap: 10px; flex: none; }
-/* o recorte (carro ou mascote) colado no cartaz, por cima da costura entre as duas cores */
+/* o recorte (o carro) colado no cartaz, por cima da costura entre as duas cores */
 .poster__cut {
   position: absolute; z-index: 2; pointer-events: none;
   right: -2vw; bottom: calc(-0.16 * min(46vw, 760px));
@@ -194,15 +193,12 @@ main { display: block; }
 .poster--short .poster__field { min-height: 0; }
 .poster--short .poster__title { font-size: clamp(4rem, 1rem + 10vw, 11rem); max-width: none; }
 .poster--short .poster__cut { width: min(42vw, 640px); bottom: -10%; }
-.poster__cut--mascot { width: min(34vw, 520px); bottom: -14%; right: 4vw; transform: rotate(4deg); }
-.poster--short .poster__cut--mascot { width: min(30vw, 430px); bottom: -16%; right: 4vw; }
 
 @media (max-width: 900px) {
   .poster__field { min-height: 0; }
   .poster__inner { padding-top: 28px; padding-bottom: 40vw; }
   .poster__title, .poster--short .poster__title { font-size: 16.5vw; max-width: none; }
   .poster__cut, .poster--short .poster__cut { width: 92vw; right: -10vw; bottom: -26vw; }
-  .poster__cut--mascot { width: 62vw; right: 2vw; bottom: -20vw; }
   .poster--tall .poster__inner { padding-bottom: 58vw; }
   .poster--tall .poster__cut { width: 64vw; right: 0; bottom: -14vw; }
   .poster__band .container { flex-direction: column; align-items: stretch; padding-top: 30vw; }
@@ -270,19 +266,6 @@ main { display: block; }
   .paints { justify-self: start; }
 }
 
-/* mascote em campo laranja */
-.mascot-band { overflow: hidden; }
-.mascot-band .grid { align-items: center; }
-.mascot-band__art { grid-column: 1 / span 5; align-self: end; margin: 0 0 calc(-1 * var(--gap-section)); }
-.mascot-band__art img { width: 100%; height: auto; transform: rotate(-4deg); transform-origin: 50% 100%; }
-.mascot-band__text { grid-column: 7 / span 6; }
-.mascot-band__text .h2 { margin-bottom: 28px; }
-.mascot-band__text p { max-width: 44ch; margin-bottom: 32px; }
-@media (max-width: 860px) {
-  .mascot-band__art, .mascot-band__text { grid-column: 1 / -1; }
-  .mascot-band__art { order: 2; margin: 40px 0 calc(-1 * var(--gap-section)); width: 80%; }
-}
-
 /* metas: palavra enorme + faixas que abrem */
 .aims-list .grid { align-items: start; }
 .aims-list__col { grid-column: 1 / span 6; container-type: inline-size; }
@@ -338,16 +321,6 @@ main { display: block; }
   .footer__col { grid-column: span 6; }
   .footer__contact { grid-column: 1 / -1; }
 }
-
-/* =========================================================
-   DICA DO MASCOTE
-   ========================================================= */
-.tip { display: flex; align-items: flex-end; gap: 12px; max-width: 640px; margin: 0 0 36px; }
-.section__head .tip, .checklist + .tip { margin: 32px 0 0; }
-.tip img { flex: none; width: 64px; height: 64px; }
-.tip p { margin: 0 0 8px; padding: 14px 18px; background: var(--black-3); color: var(--text); }
-.field--orange .tip p, .field--paper .tip p { background: var(--ink); color: var(--paper); }
-.field--paper .tip .link:hover, .field--orange .tip .link:hover { color: var(--orange); }
 
 /* =========================================================
    COMPETIÇÃO
@@ -506,33 +479,6 @@ main { display: block; }
 @media (max-width: 900px) { .contact { grid-template-columns: 1fr; } }
 
 /* =========================================================
-   MASCOTE (página)
-   ========================================================= */
-.legacy { display: flex; align-items: center; gap: clamp(20px, 3vw, 40px); margin: 0; }
-.legacy img { width: min(360px, 44vw); height: auto; background: #fff; flex: none; }
-.legacy figcaption { max-width: 40ch; }
-@media (max-width: 600px) { .legacy { flex-direction: column; align-items: flex-start; } .legacy img { width: 100%; } }
-
-.reasons { list-style: none; margin: 0; padding: 0; }
-.reasons li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 8px clamp(24px, 4vw, 64px); align-items: baseline; }
-.reasons li + li { margin-top: clamp(28px, 3vw, 44px); }
-.reasons h3 { font-family: var(--f-display); font-weight: 900; font-style: italic; font-stretch: 62%; text-transform: uppercase; font-size: clamp(2.25rem, 1.2rem + 2.6vw, 3.75rem); line-height: 0.92; margin: 0; }
-.reasons p { margin: 0; max-width: 46ch; font-size: var(--s-lead); line-height: 1.35; }
-.reasons + .note { margin-top: clamp(40px, 5vw, 64px); }
-@media (max-width: 760px) { .reasons li { grid-template-columns: 1fr; } }
-
-.versions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
-.version { margin: 0; display: flex; flex-direction: column; }
-.version__art { padding: clamp(24px, 4vw, 56px); flex: 1; }
-/* fundo preto: o letreiro branco e as faixas laranja do desenho continuam visíveis */
-.version__art { background: var(--black); }
-.version:last-child .version__art { background: var(--black-3); }
-.version__art img { width: 100%; max-width: 420px; height: auto; margin: 0 auto; }
-.version figcaption { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 0 0; flex-wrap: wrap; }
-.version figcaption strong { display: block; font-weight: 700; font-size: var(--s-lead); line-height: 1.2; }
-@media (max-width: 760px) { .versions { grid-template-columns: 1fr; } .version + .version { margin-top: 40px; } }
-
-/* =========================================================
    INTEGRANTES
    ========================================================= */
 .demo-note { margin: 0 0 40px; padding: 16px 20px; max-width: 760px; background: var(--ink); color: var(--paper); }
@@ -589,11 +535,6 @@ main { display: block; }
 @keyframes shutter {
   from { clip-path: inset(0 0 0 100%); transform: rotate(-5deg) scale(1.12); }
   to { clip-path: inset(0 0 0 0); transform: rotate(-5deg) scale(1); }
-}
-.poster__cut--mascot { animation-name: shutter-m; }
-@keyframes shutter-m {
-  from { clip-path: inset(100% 0 0 0); transform: rotate(4deg) scale(1.12); }
-  to { clip-path: inset(0 0 0 0); transform: rotate(4deg) scale(1); }
 }
 /* o carro de lado anda devagar conforme a rolagem (main.js define --drift) */
 .about__car img { transform: translateX(calc(6% + var(--drift, 0px))); transition: transform 0.1s linear; }
@@ -894,7 +835,6 @@ input[type="range"]:focus-visible::-webkit-slider-thumb { background: var(--oran
 .field--paper .sponsor--slot { background: var(--ink); color: var(--paper); }
 .field--paper .sponsor--slot:hover { background: var(--orange); color: var(--ink); }
 @media (max-width: 860px) { .sponsors-intro, .sponsors-pic { grid-column: 1 / -1; } .sponsors-pic { margin-top: 40px; } }
-.version figcaption span { display: block; color: var(--soft); }
 
 /* imagem de apoio ao lado de uma lista (patrocínio, faça parte) */
 .side-pic { margin: clamp(48px, 6vw, 88px) 0 0; }
