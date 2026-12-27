@@ -107,6 +107,32 @@ function createContactShadows(renderer, scene, { size = [4, 3], res = 512, blur 
   return api;
 }
 
+/*
+ * Luz de contorno: clareia só as bordas do carro (onde a superfície fica de lado para a
+ * câmera), para o preto do carro não sumir no preto do fundo. Uma luz de verdade por trás
+ * faria o mesmo no carro, mas estouraria o reflexo do piso.
+ */
+function addRimLight(root, strength = 0.5) {
+  const done = new Set();
+  root.traverse((o) => {
+    for (const m of [].concat(o.material || [])) {
+      if (done.has(m) || !m.isMeshStandardMaterial) continue;
+      done.add(m);
+      const before = m.onBeforeCompile, key = m.customProgramCacheKey();
+      m.onBeforeCompile = function (shader, r) {
+        before.call(this, shader, r);
+        shader.fragmentShader = shader.fragmentShader.replace(
+          "#include <opaque_fragment>",
+          `float rimEdge = pow(1.0 - saturate(abs(dot(normal, normalize(vViewPosition)))), 2.5);
+          outgoingLight += vec3(0.92, 0.95, 1.0) * rimEdge * ${strength.toFixed(2)};
+          #include <opaque_fragment>`
+        );
+      };
+      m.customProgramCacheKey = () => key + "|rim";
+    }
+  });
+}
+
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const lerp = (a, b, t) => a + (b - a) * t;
 const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
@@ -167,9 +193,6 @@ export async function createStage(opts = {}) {
   key.shadow.bias = -0.0004;
   key.shadow.normalBias = 0.02;
   scene.add(key);
-  // o contorno laranja vem da faixa de luz laranja do estúdio (textures.js), sem luz direta no piso
-  const rim = null;
-
   // piso de concreto polido (a textura rola quando o carro "anda")
   const floorT = floorTextures();
   const floorMat = new THREE.MeshStandardMaterial({
@@ -208,6 +231,7 @@ export async function createStage(opts = {}) {
     const { buildCar } = await import("./car.js");
     car = buildCar({ carNumber: String(opts.carNumber || 38), carName: opts.carName || "TR-04" });
   }
+  addRimLight(car.root);
   scene.add(car.root);
   const air = createAirflow(car.bodyProfile, lowPower ? 450 : 1000);
   scene.add(air.object);
@@ -357,12 +381,15 @@ export async function createStage(opts = {}) {
       const ang = Math.sin(time * 0.18) * 0.45 * orbit;
       _p.sub(_t).applyAxisAngle(THREE.Object3D.DEFAULT_UP, ang).add(_t);
     }
-    _p.x += mouse.x * 0.35;
-    _p.y -= mouse.y * 0.2;
+    if (!reduced) {
+      _p.x += mouse.x * 0.35;
+      _p.y -= mouse.y * 0.2;
+    }
     fit(_p, _t);
     camera.position.copy(_p);
     camera.lookAt(_t);
-    const portrait = camera.aspect < 1;
+    // na página inicial o texto vai para baixo do palco em telas estreitas: o carro fica no centro
+    const portrait = camera.aspect < (sy0 != null ? 1.3 : 1);
     const sh = portrait ? 0 : lerp(A.shift || 0, B.shift || 0, t);
     const sv = portrait ? lerp(i === 0 && sy0 != null ? sy0 : A.sy || 0, B.sy || 0, t) : 0;
     setOffset(sh, sv);
@@ -399,7 +426,7 @@ export async function createStage(opts = {}) {
       const d = storyF - j;
       const o = 1 - smooth(0.28, 0.5, Math.abs(d));
       el.style.opacity = o.toFixed(3);
-      el.style.setProperty("--dy", (-d * 60).toFixed(1) + "px");
+      el.style.setProperty("--dy", (reduced ? 0 : -d * 60).toFixed(1) + "px");
       el.classList.toggle("is-current", o > 0.5);
     });
     const cur = Math.round(storyF);
@@ -529,7 +556,7 @@ export async function createStage(opts = {}) {
   // o TR-04 do CAD leva o adesivo na placa lateral da asa dianteira; o carro antigo, na lateral da carenagem
   const sponsorView = car.setVista ? { tgt: [1.4, 0.3, 0.6], off: [0.5, 0.25, 2.0] } : { tgt: [0.22, 0.3, 0.36], off: [0.3, 0.22, 2.05] };
   function updateSponsor() {
-    const ang = Math.sin(time * 0.25) * 0.28;
+    const ang = reduced ? 0 : Math.sin(time * 0.25) * 0.28;
     _t.set(...sponsorView.tgt);
     _p.set(...sponsorView.off).applyAxisAngle(THREE.Object3D.DEFAULT_UP, ang).add(_t);
     fit(_p, _t);
@@ -634,7 +661,7 @@ export async function createStage(opts = {}) {
     renderer,
     air,
     scene,
-    debug: { floor, reflector, glow, contact, gtao, bloom, film, key, rim, jump(pos, tgt) { tween = null; camera.position.set(...pos); controls.target.set(...tgt); camera.lookAt(controls.target); controls.update(); } },
+    debug: { floor, reflector, glow, contact, gtao, bloom, film, key, jump(pos, tgt) { tween = null; camera.position.set(...pos); controls.target.set(...tgt); camera.lookAt(controls.target); controls.update(); } },
     set(key, value) { G[key] = value; },
     view(name) { const v = VIEWS[name]; if (v) { selectPart(null); flyTo(v.pos, v.tgt); } },
     zoom(f) {

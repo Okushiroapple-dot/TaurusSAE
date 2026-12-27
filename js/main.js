@@ -49,9 +49,6 @@
   var nav = $("#nav");
   var toggle = $("#nav-toggle");
   var links = $("#nav-links");
-  // carro de lado da página inicial: anda devagar com a rolagem
-  var drift = $(".about__car img");
-  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function closeMenu() {
     links.classList.remove("is-open");
@@ -73,11 +70,6 @@
   function onScroll() {
     var y = window.scrollY;
     nav.classList.toggle("is-scrolled", y > 20);
-    if (drift && !reduceMotion) {
-      var r = drift.getBoundingClientRect();
-      var k = (r.top + r.height / 2 - window.innerHeight / 2) / window.innerHeight; // -1..1 perto da tela
-      if (k > -1.5 && k < 1.5) drift.style.setProperty("--drift", (k * 12).toFixed(2) + "vw");
-    }
     ticking = false;
   }
   window.addEventListener("scroll", function () {
@@ -87,9 +79,33 @@
 
   // o link da página atual já vem marcado no HTML (aria-current="page")
 
-  /* ---------- ficha do projeto (página inicial) ---------- */
-  var fatoMembros = $("#fato-membros");
-  if (fatoMembros && eq.membros) fatoMembros.textContent = eq.membros;
+  /* ---------- logo do rodapé em SVG, quando houver o arquivo original ---------- */
+  var marca = $(".footer__mark img");
+  if (marca && eq.logoSvg) marca.src = eq.logoSvg;
+
+  /* ---------- fotos reais (config.js, "fotos") ---------- */
+  // <figure data-foto="oficina" hidden>: só aparece quando há foto. data-foto-bloco
+  // é a seção inteira que depende daquela foto.
+  $$("[data-foto]").forEach(function (fig) {
+    var nome = fig.getAttribute("data-foto");
+    var f = (C.fotos || {})[nome];
+    if (!f || !f.src) return;
+    var bloco = fig.closest("[data-foto-bloco]");
+    var img = el("img", { alt: f.alt || "" });
+    if (fig.hasAttribute("data-foto-topo")) img.setAttribute("fetchpriority", "high");
+    else img.loading = "lazy";
+    if (f.foco) img.style.objectPosition = f.foco;
+    img.addEventListener("error", function () {
+      fig.hidden = true;
+      if (bloco) bloco.hidden = true;
+    });
+    img.src = f.src;
+    fig.appendChild(img);
+    if (f.legenda) fig.appendChild(el("figcaption", { text: f.legenda }));
+    fig.hidden = false;
+    if (bloco) bloco.hidden = false;
+  });
+
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ---------- abas de provas ---------- */
@@ -128,38 +144,21 @@
     ]));
   });
 
-  /* ---------- patrocinadores ---------- */
-  var sp = $("#sponsors");
-  var tiersOrder = [
-    ["diamante", "Diamante"], ["ouro", "Ouro"], ["prata", "Prata"], ["apoio", "Apoiadores"],
-  ];
-  var patrocinadores = C.patrocinadores || [];
-  function slot() {
-    return el("a", { class: "sponsor sponsor--slot", href: primaryContact, html: "<div><b>+</b>Sua marca aqui</div>" });
-  }
-  if (!sp) {
-    // página sem a lista de patrocinadores
-  } else if (patrocinadores.length) {
-    tiersOrder.forEach(function (t) {
-      var list = patrocinadores.filter(function (p) { return (p.cota || "apoio") === t[0]; });
-      if (!list.length) return;
-      var grid = el("div", { class: "sponsors__grid" });
-      list.forEach(function (p) {
-        var inner = p.logo ? el("img", { src: p.logo, alt: p.nome, loading: "lazy" }) : document.createTextNode(p.nome);
-        var card = el(p.site ? "a" : "div", { class: "sponsor" + (p.logo ? "" : " sponsor--text"), title: p.nome }, [inner]);
-        if (p.site) { card.href = p.site; card.target = "_blank"; card.rel = "noopener"; }
-        grid.appendChild(card);
-      });
-      sp.appendChild(el("div", { class: "sponsors__group" }, [el("p", { class: "sponsors__label", text: t[1] }), grid]));
+  /* ---------- quem já apoia (home e patrocínio) ---------- */
+  // só aparece com marcas confirmadas em config.js
+  var ordemCotas = ["diamante", "ouro", "prata", "apoio"];
+  var posicao = function (p) { return ordemCotas.indexOf(p.cota || "apoio"); };
+  var patrocinadores = (C.patrocinadores || []).slice().sort(function (a, b) { return posicao(a) - posicao(b); });
+  if (patrocinadores.length) $$("[data-apoio]").forEach(function (sec) {
+    var lista = $("ul", sec);
+    patrocinadores.forEach(function (p) {
+      var inner = p.logo ? el("img", { src: p.logo, alt: p.nome, loading: "lazy" }) : document.createTextNode(p.nome);
+      var card = el(p.site ? "a" : "div", { class: "sponsor" + (p.logo ? "" : " sponsor--text") }, [inner]);
+      if (p.site) { card.href = p.site; card.target = "_blank"; card.rel = "noopener"; }
+      lista.appendChild(el("li", {}, [card]));
     });
-    var last = el("div", { class: "sponsors__grid" }, [slot()]);
-    sp.appendChild(el("div", { class: "sponsors__group" }, [last]));
-  } else {
-    sp.appendChild(el("div", { class: "sponsors__group" }, [
-      el("p", { class: "sponsors__label", text: "Parceiros da temporada" }),
-      el("div", { class: "sponsors__grid" }, [slot(), slot(), slot(), slot()]),
-    ]));
-  }
+    sec.hidden = false;
+  });
 
   /* ---------- galeria ---------- */
   var gal = $("#gallery");
