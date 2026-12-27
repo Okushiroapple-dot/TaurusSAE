@@ -52,36 +52,10 @@
   </header>
 
   <main id="conteudo">
-    <section class="poster poster--short poster--tall" aria-labelledby="titulo">
-      <div class="poster__field">
-        <div class="container poster__inner">
-          <h1 class="poster__title" id="titulo"><span>Fale com</span> <span>a Taurus</span></h1>
-        </div>
-        <img class="poster__cut" src="assets/img/carro/tr04-lado.webp" alt="O TR-04 visto de lado" width="1400" height="615" />
-      </div>
-      <div class="poster__band">
-        <div class="container">
-          <p class="poster__lead">Patrocínio, imprensa, visita à oficina ou uma dúvida: escreva e a resposta chega no seu e-mail.</p>
-          <div class="poster__actions"><a href="#mensagem" class="btn btn--primary">Mandar mensagem</a></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================== ONDE ===================== -->
-    <section class="section" id="contato">
-      <div class="container">
-        <div class="section__head">
-          <h2 class="h2 reveal">Onde a equipe está</h2>
-        </div>
-
-        <div class="contact">
-          <div class="contact__cards" id="contact-cards"></div>
-          <div class="contact__map reveal" data-ui>
-            <iframe title="Mapa do ICTE/UFTM em Uberaba" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-              src="https://www.google.com/maps?q=ICTE+UFTM+Av.+Dr.+Randolfo+Borges+J%C3%BAnior+1400+Uberaba&output=embed"></iframe>
-            <p id="address"></p>
-          </div>
-        </div>
+    <section class="topo" aria-labelledby="titulo">
+      <div class="container topo__in">
+        <h1 class="topo__title" id="titulo">Fale com a Taurus</h1>
+        <p class="topo__lead">Patrocínio, apoio em material ou serviço, imprensa, visita à oficina ou uma dúvida: escreva e a resposta chega no seu e-mail.</p>
       </div>
     </section>
 
@@ -90,7 +64,6 @@
       <div class="container split">
           <div>
             <h2 class="h2 reveal">Mande uma mensagem</h2>
-            <p class="prose reveal">Patrocínio, apoio em material ou serviço, imprensa, visita à oficina ou qualquer dúvida. A mensagem chega direto para a equipe e a resposta vai para o seu e-mail.</p>
           </div>
           <form class="form reveal" id="contact-form" novalidate>
             <div class="field-row">
@@ -130,6 +103,24 @@
             <button class="btn btn--primary btn--block" type="submit">Enviar mensagem</button>
             <p class="form__note" role="status"></p>
           </form>
+      </div>
+    </section>
+
+    <!-- ===================== ONDE ===================== -->
+    <section class="section" id="contato">
+      <div class="container">
+        <div class="section__head">
+          <h2 class="h2 reveal">Onde a equipe está</h2>
+        </div>
+
+        <div class="contact">
+          <div class="contact__cards" id="contact-cards"></div>
+          <div class="contact__map reveal" data-ui>
+            <iframe title="Mapa do ICTE/UFTM em Uberaba" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=ICTE+UFTM+Av.+Dr.+Randolfo+Borges+J%C3%BAnior+1400+Uberaba&output=embed"></iframe>
+            <p id="address"></p>
+          </div>
+        </div>
       </div>
     </section>
   </main>

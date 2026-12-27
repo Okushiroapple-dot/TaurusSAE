@@ -52,40 +52,27 @@
   </header>
 
   <main id="conteudo">
-    <section class="poster poster--short poster--tall" aria-labelledby="titulo">
-      <div class="poster__field">
-        <div class="container poster__inner">
-          <h1 class="poster__title" id="titulo"><span>Quem faz</span> <span>o TR-04</span></h1>
-        </div>
-        <img class="poster__cut" src="assets/img/carro/tr04-tres4.webp" alt="O TR-04 em três quartos, visto da frente" width="1400" height="748" />
+    <section class="topo" aria-labelledby="titulo">
+      <div class="container topo__in">
+        <h1 class="topo__title" id="titulo">Quem faz o TR-04</h1>
+        <p class="topo__lead">Cada departamento cuida de um conjunto do carro ou da operação. A liderança junta tudo no mesmo cronograma.</p>
       </div>
-      <div class="poster__band">
-        <div class="container">
-          <p class="poster__lead">Cada departamento cuida de um conjunto do carro ou da operação. A liderança junta tudo no mesmo cronograma.</p>
-          <div class="poster__actions"><a href="#integrantes" class="btn btn--primary">Ver os departamentos</a></div>
-        </div>
-      </div>
+      <figure class="topo__foto" data-foto="equipe" data-foto-topo hidden></figure>
     </section>
 
-    <!-- ===================== DEPARTAMENTOS ===================== -->
-    <section class="section team" aria-labelledby="deps-t">
-      <div class="container">
-        <h2 class="sr-only" id="deps-t">Departamentos</h2>
-        <p class="demo-note" id="demo-aviso" hidden>
-          <strong>Página de demonstração.</strong> Os nomes e os avatares abaixo são fictícios e servem só para
-          mostrar como a página fica. A lista com os integrantes reais entra em breve.
-        </p>
-        <nav class="dep-chips" id="dep-chips" aria-label="Departamentos"></nav>
-        <div id="integrantes"></div>
-        <div class="uniform" style="margin:clamp(56px,7vw,112px) 0">
-          <div>
-            <h2 class="h2 reveal">O uniforme</h2>
-            <p class="reveal">Na oficina e na competição a equipe usa a camisa oficial preta e laranja, com os patrocinadores nas costas e o nome da área de cada um.</p>
-          </div>
-          <figure class="side-pic reveal" style="margin:0">
-            <img src="assets/img/camisetas-oficiais.webp" alt="Camisa oficial da Taurus Racing, preta com laranja, frente e costas" width="1400" height="933" loading="lazy" />
-          </figure>
+    <!-- ===================== DEPARTAMENTOS (js/config.js) ===================== -->
+    <section class="section section--topo" aria-label="Departamentos">
+      <div class="container" id="integrantes"></div>
+    </section>
+
+    <!-- ===================== UNIFORME (só aparece com foto) ===================== -->
+    <section class="section field--paper" data-foto-bloco hidden aria-labelledby="uniforme-t">
+      <div class="container uniform">
+        <div>
+          <h2 class="h2" id="uniforme-t">O uniforme</h2>
+          <p>A camisa que a equipe usa na oficina e na competição.</p>
         </div>
+        <figure class="foto" data-foto="camiseta" hidden></figure>
       </div>
     </section>
   </main>

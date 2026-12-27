@@ -52,29 +52,16 @@
   </header>
 
   <main id="conteudo">
-    <section class="poster poster--short" aria-labelledby="titulo">
-      <div class="poster__field">
-        <div class="container poster__inner">
-          <h1 class="poster__title" id="titulo"><span>Laboratório</span></h1>
-        </div>
-        <img class="poster__cut" src="assets/img/carro/tr04-lado.webp" alt="O TR-04 visto de lado" width="1400" height="615" fetchpriority="high" />
-      </div>
-      <div class="poster__band">
-        <div class="container">
-          <p class="poster__lead">Mude peso, potência, pneu e asas e veja o tempo de volta mudar. São as contas que a equipe faz para decidir onde gastar cada quilo e cada real.</p>
-          <div class="poster__actions"><a href="#laboratorio" class="btn btn--primary">Abrir as simulações</a></div>
-        </div>
+    <section class="topo" aria-labelledby="titulo">
+      <div class="container topo__in">
+        <h1 class="topo__title" id="titulo">Laboratório</h1>
+        <p class="topo__lead">Mude peso, potência, pneu e asas e veja o tempo de volta mudar. Simulação com valores típicos de um Fórmula SAE a combustão.</p>
       </div>
     </section>
 
     <!-- ===================== SIMULAÇÕES ===================== -->
-    <section class="section lab" id="laboratorio">
+    <section class="section section--topo lab" id="laboratorio" aria-label="Simulações">
       <div class="container">
-        <div class="section__head">
-          <h2 class="h2 reveal">Simule como engenheiro</h2>
-          <p class="section__sub reveal">Quatro simulações: volta de autocross, aceleração em 75 metros, skidpad e geometria de suspensão. Os valores são típicos de um Fórmula SAE a combustão.</p>
-        </div>
-
         <div class="lab__tabs reveal" role="tablist" aria-label="Simulações">
           <button type="button" role="tab" data-lab-tab="volta" class="is-active" aria-selected="true">Volta de autocross</button>
           <button type="button" role="tab" data-lab-tab="aceleracao" aria-selected="false" tabindex="-1">Aceleração 75 m</button>

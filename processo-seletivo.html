@@ -52,19 +52,13 @@
   </header>
 
   <main id="conteudo">
-    <section class="poster poster--short poster--tall" aria-labelledby="titulo">
-      <div class="poster__field">
-        <div class="container poster__inner">
-          <h1 class="poster__title" id="titulo"><span>Faça parte</span> <span>da equipe</span></h1>
-        </div>
-        <img class="poster__cut" src="assets/img/carro/tr04-frente.webp" alt="O TR-04 de frente, com a asa dianteira" width="1030" height="659" />
+    <section class="topo" aria-labelledby="titulo">
+      <div class="container topo__in">
+        <h1 class="topo__title" id="titulo">Faça parte da equipe</h1>
+        <p class="topo__lead">Alunos de graduação da UFTM, de qualquer curso e período. Deixe seu nome na lista e a equipe chama quando abrir o processo seletivo.</p>
+        <a href="#faca-parte" class="btn btn--primary">Entrar na lista</a>
       </div>
-      <div class="poster__band">
-        <div class="container">
-          <p class="poster__lead">Alunos de graduação da UFTM, de qualquer curso e período. Deixe seu nome na lista e a equipe chama quando abrir o processo seletivo.</p>
-          <div class="poster__actions"><a href="#faca-parte" class="btn btn--primary">Entrar na lista</a></div>
-        </div>
-      </div>
+      <figure class="topo__foto" data-foto="oficina" data-foto-topo hidden></figure>
     </section>
 
     <!-- ===================== INSCRIÇÃO ===================== -->
@@ -146,6 +140,7 @@
       <div class="container split">
         <div>
           <h2 class="h2 reveal">Além do carro</h2>
+          <figure class="foto foto--ao-lado" data-foto="montagem" hidden></figure>
         </div>
         <div class="prose reveal">
           <p>
@@ -163,9 +158,9 @@
             <a href="contato.html" class="link">Chame a gente</a>.
           </p>
         </div>
-        <figure class="side-pic reveal" style="grid-column:1 / -1">
-          <img src="assets/img/carro/tr04-explodido.webp" alt="O TR-04 em vista explodida, com cada conjunto separado" width="1306" height="911" loading="lazy" style="max-width:860px;margin-left:auto" />
-          <figcaption style="text-align:right">Cada conjunto do carro tem uma área responsável.</figcaption>
+        <figure class="side-pic side-pic--paper">
+          <img src="assets/img/carro/tr04-explodido.webp" alt="O TR-04 em vista explodida, com cada conjunto separado" width="1306" height="911" loading="lazy" />
+          <figcaption>Cada conjunto do carro tem uma área responsável.</figcaption>
         </figure>
       </div>
     </section>

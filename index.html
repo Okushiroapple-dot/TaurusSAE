@@ -90,22 +90,6 @@
       </div>
     </section>
 
-    <!-- ===================== CHAMADA DE PATROCÍNIO ===================== -->
-    <section class="call" aria-labelledby="call-t">
-      <div class="container call__in">
-        <div>
-          <p class="call__kicker">Para empresas</p>
-          <h2 class="call__title" id="call-t">Sua marca <em>no próximo carro</em> da Taurus.</h2>
-          <p class="call__txt">Logo no TR-04, no uniforme e nas redes, e contato direto com engenheiros em formação. Veja como a sua logo fica no carro, em 3D, antes de falar com a gente.</p>
-          <div class="call__btns">
-            <a href="patrocinio.html#previa" class="btn btn--dark">Ver minha logo no carro</a>
-            <a href="patrocinio.html" class="btn btn--ghost">Conhecer as cotas</a>
-          </div>
-        </div>
-        <figure class="call__car"><img src="assets/img/carro/tr04-tres4.webp" alt="O TR-04 em três quartos" width="1400" height="748" loading="lazy" /></figure>
-      </div>
-    </section>
-
     <!-- ===================== O PROJETO ===================== -->
     <section class="section about" id="projeto">
       <div class="container grid">
@@ -125,27 +109,26 @@
           </div>
         </div>
         <ul class="tally">
-          <li class="reveal"><strong id="fato-membros">32</strong><span>integrantes em nove departamentos</span></li>
           <li class="reveal"><strong class="plate">38</strong><span>é o número do TR-04, o carro atual</span></li>
           <li class="reveal"><strong>2015</strong><span>foi o ano da fundação, no ICTE da UFTM</span></li>
         </ul>
-        <figure class="about__car reveal">
-          <img src="assets/img/carro/tr04-lado.webp" alt="O TR-04 visto de lado, com TAURUS RACING escrito na lateral e o número 38 na asa" width="1400" height="615" loading="lazy" />
-        </figure>
+        <figure class="foto about__foto" data-foto="oficina" hidden></figure>
       </div>
     </section>
 
-    <!-- ===================== DO PROJETO À PISTA ===================== -->
-    <section class="section field--paper stair" id="atuacao" aria-labelledby="atuacao-t">
-      <h2 class="sr-only" id="atuacao-t">Do projeto à pista</h2>
-      <img class="stair__art reveal" src="assets/img/carro/tr04-cima.webp" alt="O TR-04 visto de cima, de bico para baixo, com o cockpit e o motor" width="649" height="1313" loading="lazy" />
-      <div class="container">
-        <ol class="stair__list">
-          <li class="reveal" style="--i:0"><h3>Primeiro, o projeto.</h3><p>Desenho em CAD, cálculo estrutural e de suspensão, sempre dentro do regulamento da SAE.</p></li>
-          <li class="reveal" style="--i:1"><h3>Depois, a oficina.</h3><p>Corte e solda dos tubos do chassi, usinagem de peças e montagem na oficina da UFTM.</p></li>
-          <li class="reveal" style="--i:2"><h3>Então, os testes.</h3><p>Horas de pista para acertar o carro e achar as falhas antes da competição.</p></li>
-          <li class="reveal" style="--i:3"><h3>Por fim, a competição.</h3><p>Provas de projeto, custos e negócios diante de engenheiros da indústria, e as provas na pista.</p></li>
-        </ol>
+    <!-- ===================== ETAPAS DO PROJETO ===================== -->
+    <section class="section field--paper" id="atuacao" aria-labelledby="atuacao-t">
+      <div class="container steps">
+        <div>
+          <h2 class="h2" id="atuacao-t">Etapas do projeto</h2>
+          <ol class="steps__list">
+            <li><h3>Projeto</h3><p>Desenho em CAD, cálculo estrutural e de suspensão, sempre dentro do regulamento da SAE.</p></li>
+            <li><h3>Oficina</h3><p>Corte e solda dos tubos do chassi, usinagem de peças e montagem na oficina da UFTM.</p></li>
+            <li><h3>Testes</h3><p>Horas de pista para acertar o carro e achar as falhas antes da competição.</p></li>
+            <li><h3>Competição</h3><p>Provas de projeto, custos e negócios diante de engenheiros da indústria, e as provas na pista.</p></li>
+          </ol>
+        </div>
+        <img class="steps__art" src="assets/img/carro/tr04-cima.webp" alt="O TR-04 visto de cima, de bico para baixo, com o cockpit e o motor" width="649" height="1313" loading="lazy" />
       </div>
     </section>
 
@@ -174,34 +157,39 @@
       </div>
     </section>
 
-    <!-- ===================== METAS ===================== -->
-    <section class="section aims-list" id="objetivos">
-      <div class="container grid">
-        <div class="aims-list__col">
-          <h2 class="giant reveal">Metas</h2>
-          <div class="bars reveal">
-            <details class="bar" open>
-              <summary>Desempenho na pista</summary>
-              <div><p>Disputar as primeiras posições da categoria combustão na Fórmula SAE Brasil e conquistar uma vaga numa etapa internacional.</p></div>
-            </details>
-            <details class="bar">
-              <summary>Formação de engenheiros</summary>
-              <div><p>Dar aos alunos experiência real de engenharia: projeto, fabricação, prazo, orçamento e defesa técnica diante de uma banca.</p></div>
-            </details>
-            <details class="bar">
-              <summary>Extensão em Uberaba</summary>
-              <div><p>Levar o carro a escolas, feiras e eventos de Uberaba e região para aproximar estudantes do ensino médio da engenharia.</p></div>
-            </details>
-            <details class="bar">
-              <summary>Parcerias com empresas</summary>
-              <div><p>Trocar visibilidade no carro, no uniforme e nas redes por material, serviço e patrocínio que põem o TR-04 na pista. <a class="link" href="patrocinio.html">Ver as cotas</a>.</p></div>
-            </details>
+    <!-- ===================== EMPRESAS ===================== -->
+    <section class="section field--paper" id="empresas" aria-labelledby="call-t">
+      <div class="container call__in">
+        <div>
+          <h2 class="h2" id="call-t">Sua marca no próximo carro da Taurus</h2>
+          <p class="call__txt">Logo no carro, no uniforme e nas redes, e contato direto com engenheiros em formação. Antes de falar com a gente, veja em 3D como o seu logo fica no TR-04, o carro atual.</p>
+          <div class="call__btns">
+            <a href="patrocinio.html#previa" class="btn btn--primary">Ver meu logo no carro</a>
+            <a href="patrocinio.html#cotas" class="btn btn--ghost">Conhecer as cotas</a>
           </div>
         </div>
-        <figure class="aims-list__pic reveal">
-          <img src="assets/img/camisetas-pretas.webp" alt="Camiseta preta da Taurus Racing, frente e costas; nas costas, o desenho do carro visto de cima e a frase Da oficina para a pista" width="1400" height="933" loading="lazy" />
-          <figcaption>Camiseta da temporada 26/27, com o lema da equipe nas costas.</figcaption>
-        </figure>
+        <figure class="call__car"><img src="assets/img/carro/tr04-lado.webp" alt="O TR-04 visto de lado, com TAURUS RACING escrito na lateral" width="1400" height="615" loading="lazy" /></figure>
+      </div>
+      <!-- só aparece com marcas em js/config.js -->
+      <div class="container apoio" data-apoio hidden>
+        <h3 class="apoio__t">Quem já apoia</h3>
+        <ul class="sponsors"></ul>
+      </div>
+    </section>
+
+    <!-- ===================== METAS ===================== -->
+    <section class="section" id="objetivos" aria-labelledby="metas-t">
+      <div class="container">
+        <h2 class="h2" id="metas-t">Metas</h2>
+        <div class="aims">
+          <ul class="aims__list">
+            <li><h3>Desempenho na pista</h3><p>Disputar as primeiras posições da categoria combustão na Fórmula SAE Brasil e conquistar uma vaga numa etapa internacional.</p></li>
+            <li><h3>Formação de engenheiros</h3><p>Dar aos alunos experiência real de engenharia: projeto, fabricação, prazo, orçamento e defesa técnica diante de uma banca.</p></li>
+            <li><h3>Extensão em Uberaba</h3><p>Levar o carro a escolas, feiras e eventos de Uberaba e região para aproximar estudantes do ensino médio da engenharia.</p></li>
+            <li><h3>Parcerias com empresas</h3><p>Trocar visibilidade no carro, no uniforme e nas redes por material, serviço e patrocínio que põem o próximo carro na pista. <a class="link" href="patrocinio.html#cotas">Ver as cotas</a>.</p></li>
+          </ul>
+          <figure class="foto aims__foto" data-foto="camiseta" hidden></figure>
+        </div>
       </div>
     </section>
 

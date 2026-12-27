@@ -8,12 +8,12 @@ HTML, CSS e JavaScript puros, sem etapa de build. O 3D usa [Three.js](https://th
 
 | Página | Arquivo | O que tem |
 | --- | --- | --- |
-| Início | `index.html` | Página de apresentação, curta de propósito: abertura com o TR-04 em 3D, o que é o projeto (com uma ficha rápida), o que a equipe faz, os objetivos e um convite para o processo seletivo e o patrocínio |
+| Início | `index.html` | Nesta ordem: abertura, feito por alunos (com foto da oficina), etapas do projeto, "Pinte o TR-04" em 3D, chamada para empresas com "Quem já apoia", metas e convite para o processo seletivo |
 | Oficina 3D | `oficina.html` | Tour com rolagem guiada: a câmera passa pela carenagem, pelo chassi em raio-X, pela suspensão, pelo motor com o escape aquecido, pelo fluxo de ar nas asas e termina na vista explodida. Depois, a garagem: girar o carro, raio-X, vista explodida, direção, suspensão, pintura, pontos clicáveis (chassi, suspensão, freios, motor, direção, pedais, painel da FT, elétrica...), partida no motor com conta-giros e som, e modo foto com traçado de raios |
 | Laboratório | `laboratorio.html` | Volta de autocross com mapa animado e diagrama g-g, aceleração de 75 m, skidpad e geometria de suspensão duplo A com pontos arrastáveis. `laboratorio.html#suspensao` (ou `#aceleracao`, `#skidpad`) abre direto na aba |
-| Competição | `competicao.html` | Provas estáticas e dinâmicas da Fórmula SAE Brasil, linha do tempo desde 2015 e galeria |
-| Patrocínio | `patrocinio.html` | Cotas, logos dos parceiros e uma prévia 3D: a empresa escolhe o logo e vê na lateral do carro (a imagem não sai do navegador) |
-| Integrantes | `integrantes.html` | Liderança (capitã, vice e diretores) e os departamentos, cada um com diretor em destaque e os membros. Atalhos para cada departamento no topo. Quem não tem foto ganha um avatar ilustrado gerado a partir do nome |
+| Competição | `competicao.html` | Foto do carro na pista no topo, provas estáticas e dinâmicas da Fórmula SAE Brasil, linha do tempo desde 2015 e galeria |
+| Patrocínio | `patrocinio.html` | No topo, a prévia 3D: a empresa escolhe o logo e vê na asa dianteira do TR-04 (a imagem não sai do navegador). Depois, "Quem já apoia" e as cotas |
+| Integrantes | `integrantes.html` | Foto da equipe no topo e os departamentos, com o que cada um faz. As pessoas aparecem quando a lista real for preenchida |
 | Faça parte | `processo-seletivo.html` | Situação do processo seletivo, requisitos, formulário da lista de interesse, o que o aluno ganha participando, e as áreas da equipe |
 | Contato | `contato.html` | Redes, mapa e formulário de mensagem. `contato.html?assunto=Patrocínio` já abre com o assunto escolhido (é para onde vai o botão "Pedir proposta") |
 
@@ -26,8 +26,11 @@ O modelo 3D é o TR-04 montado com as peças exportadas do CAD (geometria simpli
 Quase tudo fica em **`js/config.js`**. Não precisa mexer no HTML.
 
 - **E-mail e WhatsApp**: preencha `contato.email` e `contato.whatsapp`. Enquanto estiverem vazios, os botões de contato levam para o Instagram.
-- **Integrantes**: em `departamentos` fica a lista de departamentos (na ordem da página) e em `membros` uma linha por pessoa, com `departamento`, `cargo`, `curso`, `periodo`, `foto` e `linkedin`. `diretor: true` destaca a pessoa no começo do departamento. Fotos vão em `assets/img/equipe/` (quadradas); sem foto, o site desenha um avatar. Hoje a lista é de exemplo: quando entrarem os integrantes reais, troque `integrantesDemo` para `false` para tirar o aviso.
-- **Patrocinadores**: adicione em `patrocinadores` com a `cota` (`diamante`, `ouro`, `prata` ou `apoio`). Logos em `assets/img/patrocinadores/` (SVG ou PNG com fundo transparente).
+- **Fotos reais**: ponha os arquivos em `assets/img/fotos/` e preencha `src` e `alt` em `fotos` (`equipe`, `oficina`, `montagem`, `pista`, `camiseta`). Sem foto, o espaço não aparece e o topo da página fica só com texto. O site não aplica filtro.
+- **Integrantes**: em `departamentos` fica a lista de departamentos e em `membros` uma linha por pessoa real, com `departamento`, `cargo`, `curso`, `periodo`, `foto` e `linkedin`. `diretor: true` põe a pessoa no começo. Retratos vão em `assets/img/equipe/` (na vertical, 4:5); sem foto, aparece só o nome. Não use nomes de exemplo.
+- **Patrocinadores**: adicione em `patrocinadores` só marcas confirmadas, com a `cota` (`diamante`, `ouro`, `prata` ou `apoio`). Logos em `assets/img/patrocinadores/` (SVG ou PNG com fundo transparente). Com a lista vazia, "Quem já apoia" não aparece.
+- **Textos de patrocínio**: "próximo carro" para a oferta; "TR-04" só para o carro atual e a prévia 3D.
+- **Logo em SVG**: salve o arquivo original em `assets/img/` e coloque o caminho em `equipe.logoSvg`. Ele entra no rodapé de todas as páginas.
 - **Galeria**: coloque as fotos em `assets/img/galeria/` e liste em `galeria`.
 - **Ficha técnica**: preencha `valor` em `carro.ficha` (ex.: `"Aço SAE 4130"`). Na garagem 3D, o valor aparece no painel quando alguém clica no sistema correspondente.
 - **Linha do tempo**: acrescente marcos em `linhaDoTempo`. `destaque: true` destaca o card.
@@ -47,11 +50,11 @@ Quase tudo fica em **`js/config.js`**. Não precisa mexer no HTML.
 - O logo no site é só o letreiro TAURUS RACING (a equipe não usa mais o touro). Arquivos em `assets/img/`:
   - `letreiro.webp`: o letreiro TAURUS RACING, usado no menu; `letreiro-g.webp` é a versão grande, no rodapé;
   - `favicon-32.png`, `favicon-192.png`, `apple-touch-icon.png` e `og-image.jpg`: ícones da aba e imagem de compartilhamento. Hoje os ícones são só o número 38 e a imagem usa o letreiro com o carro; troque quando houver o arte oficial.
-  - `camisetas-pretas.webp` e `camisetas-oficiais.webp`: as camisetas da temporada 26/27, tiradas do case de marketing;
+  - `camisetas-pretas.webp` e `camisetas-oficiais.webp`: montagens das camisetas 26/27 (não são fotos). O site não usa mais; o lugar é da foto `camiseta`;
   - `carro/tr04-*.webp`: o TR-04 recortado, em várias vistas (três quartos, lado, frente, trás, de cima, explodido e raio-X do chassi). São renderizações do modelo 3D do site (o do CAD), feitas com `tools/render-carro.html`. Quando houver fotos reais do carro, troque mantendo os nomes ou ajuste os `src`.
 
   As imagens vieram de uma ilustração com fundo escuro (não é vetor), recortada para o site. Quando a equipe tiver o arquivo vetorial ou um PNG transparente oficial, troque esses arquivos mantendo os nomes.
-- O visual segue a linguagem de cartaz de corrida: campos de cor chapados (preto `#0d0d0f`, o laranja do logo `#ff701f` e branco papel `#efeeea`), títulos em Archivo estreita, preta e itálica (como o letreiro do logo), texto na mesma Archivo, o mascote ou o carro recortados por cima e as duas barras inclinadas da camiseta antes de cada título. Sem degradês, sombras, bordas finas ou etiquetas em caixa alta. As cores, as fontes e os cinco tamanhos de letra ficam no topo de `css/style.css`. A pintura do carro 3D fica em `PINTURAS`, em `js/3d/tr04.js` (`taurus` é a pintura real do TR-04; as outras recolorem a camuflagem e são opções da garagem).
+- O visual segue a linguagem de cartaz de corrida: campos de cor chapados (preto `#0d0d0f`, o laranja do logo `#ff701f` e branco papel `#efeeea`), títulos em Unbounded, subtítulos e texto em Archivo. Sem degradês, sombras, bordas finas ou etiquetas em caixa alta. As cores, as fontes e os cinco tamanhos de letra ficam no topo de `css/style.css`. A pintura do carro 3D fica em `PINTURAS`, em `js/3d/tr04.js` (`taurus` é a pintura real do TR-04; as outras recolorem a camuflagem e são opções da garagem).
 - A imagem que aparece quando o link é compartilhado é `assets/img/og-image.jpg` (1200×630).
 
 ## Ver no computador
@@ -125,12 +128,12 @@ competicao.html         competição, trajetória e galeria
 patrocinio.html         patrocínio
 processo-seletivo.html  faça parte
 contato.html            contato
-integrantes.html        integrantes (liderança e departamentos)
+integrantes.html        integrantes (departamentos)
 css/style.css           estilos (cores e fontes no topo)
 js/config.js            conteúdo editável
 js/main.js              menu, formulários, galeria, patrocinadores, contato
 js/forms.js             envio dos formulários para o Firestore
-js/integrantes.js       página de integrantes e avatares ilustrados
+js/integrantes.js       página de integrantes
 js/app.js               liga o 3D e o laboratório
 js/3d/tr04.js           liga o TR-04 do CAD ao palco: animação de cada setor, pintura, brilhos e adesivo de patrocínio
 js/3d/car_cad.js        monta o TR-04 a partir de cad.gz.bin (peças, camuflagem, adesivos, mangueiras e movimentos). Veio da entrega de marketing; não mexa na geometria aqui
@@ -172,8 +175,8 @@ Para atualizar o Three.js, o path tracer e o Firebase: `bash tools/build-vendor.
 
 - Navegadores sem WebGL mostram um desenho do carro no lugar do 3D; o resto do site funciona normalmente.
 - Em celulares o 3D usa menos partículas, sem reflexo no piso nem pós-processamento, e a garagem só gira o carro depois de tocar em "Girar o carro", para não atrapalhar a rolagem.
-- Quem ativa "reduzir movimento" no sistema vê menos animação.
+- Nenhum texto depende de animação para aparecer. Quem ativa "reduzir movimento" no sistema vê o site sem animações e o carro parado.
 
 ## Fontes das informações
 
-Os dados públicos usados no site (fundação em 2015, 32 membros, cursos, TR1 em 37º na Fórmula SAE Brasil 2018, TR2, carro nº 39 na 21ª edição em 2025) vêm das páginas da equipe no LinkedIn, Facebook e Instagram e das listas oficiais da SAE Brasil. As regras citadas (restritor de 20 mm, motor até 710 cm³, saída do piloto em 5 segundos, dois circuitos de freio) são do regulamento da Fórmula SAE. Confira e atualize o que tiver mudado.
+Os dados públicos usados no site (fundação em 2015, cursos, TR1 em 37º na Fórmula SAE Brasil 2018, TR2, carro nº 39 na 21ª edição em 2025) vêm das páginas da equipe no LinkedIn, Facebook e Instagram e das listas oficiais da SAE Brasil. As regras citadas (restritor de 20 mm, motor até 710 cm³, saída do piloto em 5 segundos, dois circuitos de freio) são do regulamento da Fórmula SAE. Confira e atualize o que tiver mudado.
