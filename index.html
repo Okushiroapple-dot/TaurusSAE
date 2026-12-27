@@ -23,7 +23,7 @@
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
 
-  <link rel="preload" href="assets/fonts/unbounded-latin-800.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/saira-expanded-latin-italic-var.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/archivo-latin-var.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="css/style.css" />
 
@@ -72,63 +72,55 @@
 
   <main id="conteudo">
     <!-- ===================== CARTAZ ===================== -->
-    <section class="poster poster--tall" aria-labelledby="titulo">
-      <div class="poster__field">
-        <div class="container poster__inner">
-          <h1 class="poster__title" id="titulo"><span>Da oficina</span> <span>para a pista</span></h1>
-        </div>
-        <img class="poster__cut" src="assets/img/carro/tr04-tres4.webp" alt="O TR-04 em três quartos, visto da frente" width="1400" height="748" fetchpriority="high" />
-      </div>
-      <div class="poster__band">
-        <div class="container">
+    <section class="poster field--orange" aria-labelledby="titulo">
+      <div class="container poster__in">
+        <h1 class="poster__title" id="titulo"><span>Da oficina</span> <span>para a pista</span></h1>
+        <div class="poster__side">
           <p class="poster__lead">A Taurus Racing é a equipe de Fórmula SAE da UFTM, em Uberaba (MG). Alunos de engenharia projetam, constroem e levam para a pista o próprio carro de corrida.</p>
           <div class="poster__actions">
-            <a href="patrocinio.html" class="btn btn--primary">Patrocine a equipe</a>
+            <a href="patrocinio.html" class="btn btn--dark">Patrocine a equipe</a>
             <a href="oficina.html" class="btn btn--ghost">Desmonte o TR-04</a>
           </div>
         </div>
+        <img class="poster__cut" src="assets/img/carro/tr04-tres4.webp" alt="O TR-04 em três quartos, visto da frente" width="1400" height="748" fetchpriority="high" />
       </div>
     </section>
 
     <!-- ===================== O PROJETO ===================== -->
-    <section class="section about" id="projeto">
+    <section class="section" id="projeto" aria-labelledby="projeto-t">
       <div class="container grid">
-        <div class="about__text">
-          <h2 class="h2 reveal">Feito por alunos</h2>
-          <div class="prose reveal">
-            <p>
-              A Taurus Racing é um projeto de extensão da Universidade Federal do Triângulo Mineiro. A cada
-              temporada a equipe projeta e constrói um protótipo dentro do regulamento da Fórmula SAE e leva o
-              carro para a competição nacional, organizada pela SAE Brasil.
-            </p>
-            <p>
-              Todo o trabalho fica com os alunos, de Engenharia Mecânica, Elétrica, de Produção e Civil, com o
-              apoio de empresas parceiras. Quem entra aprende a soldar, usinar, desenhar em CAD e defender o
-              projeto diante de engenheiros da indústria.
-            </p>
-          </div>
+        <h2 class="h2 about__h" id="projeto-t">Feito por alunos</h2>
+        <div class="about__text prose">
+          <p>
+            A Taurus Racing é um projeto de extensão da Universidade Federal do Triângulo Mineiro. A cada
+            temporada a equipe projeta e constrói um protótipo dentro do regulamento da Fórmula SAE e leva o
+            carro para a competição nacional, organizada pela SAE Brasil.
+          </p>
+          <p>
+            Todo o trabalho fica com os alunos, de Engenharia Mecânica, Elétrica, de Produção e Civil, com o
+            apoio de empresas parceiras. Quem entra aprende a soldar, usinar, desenhar em CAD e defender o
+            projeto diante de engenheiros da indústria.
+          </p>
         </div>
-        <ul class="tally">
-          <li class="reveal"><strong class="plate">38</strong><span>é o número do TR-04, o carro atual</span></li>
-          <li class="reveal"><strong>2015</strong><span>foi o ano da fundação, no ICTE da UFTM</span></li>
-        </ul>
         <figure class="foto about__foto" data-foto="oficina" hidden></figure>
+        <ul class="tally">
+          <li><strong>38</strong><span>é o número do TR-04, o carro atual</span></li>
+          <li><strong>2015</strong><span>foi o ano da fundação, no ICTE da UFTM</span></li>
+        </ul>
       </div>
     </section>
 
     <!-- ===================== ETAPAS DO PROJETO ===================== -->
-    <section class="section field--paper" id="atuacao" aria-labelledby="atuacao-t">
-      <div class="container steps">
-        <div>
-          <h2 class="h2" id="atuacao-t">Etapas do projeto</h2>
-          <ol class="steps__list">
-            <li><h3>Projeto</h3><p>Desenho em CAD, cálculo estrutural e de suspensão, sempre dentro do regulamento da SAE.</p></li>
-            <li><h3>Oficina</h3><p>Corte e solda dos tubos do chassi, usinagem de peças e montagem na oficina da UFTM.</p></li>
-            <li><h3>Testes</h3><p>Horas de pista para acertar o carro e achar as falhas antes da competição.</p></li>
-            <li><h3>Competição</h3><p>Provas de projeto, custos e negócios diante de engenheiros da indústria, e as provas na pista.</p></li>
-          </ol>
-        </div>
-        <img class="steps__art" src="assets/img/carro/tr04-cima.webp" alt="O TR-04 visto de cima, de bico para baixo, com o cockpit e o motor" width="649" height="1313" loading="lazy" />
+    <section class="section field--paper steps" id="atuacao" aria-labelledby="atuacao-t">
+      <div class="container">
+        <h2 class="h2" id="atuacao-t">Etapas do projeto</h2>
+        <img class="steps__art" src="assets/img/carro/tr04-cima-h.webp" alt="O TR-04 visto de cima, com o bico para a direita" width="1313" height="649" loading="lazy" />
+        <ol class="steps__list">
+          <li><h3>Projeto</h3><p>Desenho em CAD, cálculo estrutural e de suspensão, sempre dentro do regulamento da SAE.</p></li>
+          <li><h3>Oficina</h3><p>Corte e solda dos tubos do chassi, usinagem de peças e montagem na oficina da UFTM.</p></li>
+          <li><h3>Testes</h3><p>Horas de pista para acertar o carro e achar as falhas antes da competição.</p></li>
+          <li><h3>Competição</h3><p>Provas de projeto, custos e negócios diante de engenheiros da indústria, e as provas na pista.</p></li>
+        </ol>
       </div>
     </section>
 
@@ -158,13 +150,13 @@
     </section>
 
     <!-- ===================== EMPRESAS ===================== -->
-    <section class="section field--paper" id="empresas" aria-labelledby="call-t">
+    <section class="section field--orange call" id="empresas" aria-labelledby="call-t">
       <div class="container call__in">
+        <h2 class="h2" id="call-t">Sua marca no próximo carro da Taurus</h2>
         <div>
-          <h2 class="h2" id="call-t">Sua marca no próximo carro da Taurus</h2>
           <p class="call__txt">Logo no carro, no uniforme e nas redes, e contato direto com engenheiros em formação. Antes de falar com a gente, veja em 3D como o seu logo fica no TR-04, o carro atual.</p>
           <div class="call__btns">
-            <a href="patrocinio.html#previa" class="btn btn--primary">Ver meu logo no carro</a>
+            <a href="patrocinio.html#previa" class="btn btn--dark">Ver meu logo no carro</a>
             <a href="patrocinio.html#cotas" class="btn btn--ghost">Conhecer as cotas</a>
           </div>
         </div>
@@ -179,17 +171,17 @@
 
     <!-- ===================== METAS ===================== -->
     <section class="section" id="objetivos" aria-labelledby="metas-t">
-      <div class="container">
-        <h2 class="h2" id="metas-t">Metas</h2>
-        <div class="aims">
+      <div class="container grid">
+        <div class="aims__h">
+          <h2 class="h2" id="metas-t">Metas</h2>
+          <figure class="foto aims__foto" data-foto="camiseta" hidden></figure>
+        </div>
           <ul class="aims__list">
             <li><h3>Desempenho na pista</h3><p>Disputar as primeiras posições da categoria combustão na Fórmula SAE Brasil e conquistar uma vaga numa etapa internacional.</p></li>
             <li><h3>Formação de engenheiros</h3><p>Dar aos alunos experiência real de engenharia: projeto, fabricação, prazo, orçamento e defesa técnica diante de uma banca.</p></li>
             <li><h3>Extensão em Uberaba</h3><p>Levar o carro a escolas, feiras e eventos de Uberaba e região para aproximar estudantes do ensino médio da engenharia.</p></li>
             <li><h3>Parcerias com empresas</h3><p>Trocar visibilidade no carro, no uniforme e nas redes por material, serviço e patrocínio que põem o próximo carro na pista. <a class="link" href="patrocinio.html#cotas">Ver as cotas</a>.</p></li>
           </ul>
-          <figure class="foto aims__foto" data-foto="camiseta" hidden></figure>
-        </div>
       </div>
     </section>
 

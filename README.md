@@ -54,7 +54,7 @@ Quase tudo fica em **`js/config.js`**. Não precisa mexer no HTML.
   - `carro/tr04-*.webp`: o TR-04 recortado, em várias vistas (três quartos, lado, frente, trás, de cima, explodido e raio-X do chassi). São renderizações do modelo 3D do site (o do CAD), feitas com `tools/render-carro.html`. Quando houver fotos reais do carro, troque mantendo os nomes ou ajuste os `src`.
 
   As imagens vieram de uma ilustração com fundo escuro (não é vetor), recortada para o site. Quando a equipe tiver o arquivo vetorial ou um PNG transparente oficial, troque esses arquivos mantendo os nomes.
-- O visual segue a linguagem de cartaz de corrida: campos de cor chapados (preto `#0d0d0f`, o laranja do logo `#ff701f` e branco papel `#efeeea`), títulos em Unbounded, subtítulos e texto em Archivo. Sem degradês, sombras, bordas finas ou etiquetas em caixa alta. As cores, as fontes e os cinco tamanhos de letra ficam no topo de `css/style.css`. A pintura do carro 3D fica em `PINTURAS`, em `js/3d/tr04.js` (`taurus` é a pintura real do TR-04; as outras recolorem a camuflagem e são opções da garagem).
+- O visual segue a linguagem de cartaz de corrida: campos de cor chapados (preto `#0d0d0f`, o laranja do logo `#ff701f` e branco papel `#efeeea`), títulos na Saira larga e inclinada (parecida com o letreiro do logo), texto e botões em Archivo. A cunha laranja embaixo do título das páginas vem do logo. Sem degradês, sombras ou etiquetas em caixa alta. As cores, as fontes e os cinco tamanhos de letra ficam no topo de `css/style.css`. A pintura do carro 3D fica em `PINTURAS`, em `js/3d/tr04.js` (`taurus` é a pintura real do TR-04; as outras recolorem a camuflagem e são opções da garagem).
 - A imagem que aparece quando o link é compartilhado é `assets/img/og-image.jpg` (1200×630).
 
 ## Ver no computador
@@ -154,7 +154,7 @@ tools/                  script dos pacotes de vendor/, publicação das regras d
 firebase.json           configuração do Firebase Hosting e do Firestore
 .firebaserc             projeto padrão do Firebase (taurus-racing)
 firestore.rules         regras de segurança do Firestore
-assets/fonts/           Archivo (texto do site); Barlow Condensed e Inter (só nas decalques do carro 3D). Licença OFL
+assets/fonts/           Saira (títulos) e Archivo (texto do site); Barlow Condensed e Inter (só nas decalques do carro 3D). Licença OFL
 assets/img/             logo, favicon, imagem de compartilhamento, camisetas
 assets/img/carro/       o TR-04 recortado em várias vistas
 assets/tr04/            geometria do CAD (cad.gz.bin) e adesivos do carro (PNG)
